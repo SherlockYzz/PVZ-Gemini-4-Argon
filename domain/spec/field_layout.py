@@ -21,6 +21,7 @@ class FieldLayout:
     row_bounds: Tuple[Tuple[int, int], ...]
     pool_rows: frozenset[int] = frozenset()
     is_pool: bool = False
+    is_roof: bool = False
 
     def center(self, col: int, row: int) -> Tuple[int, int]:
         """Compute the logical center of the given grid cell."""
@@ -149,4 +150,20 @@ POOL_LAYOUT = FieldLayout(
     row_bounds=POOL_ROW_BOUNDS,
     pool_rows=frozenset({2, 3}),
     is_pool=True,
+)
+
+# 3. Authentic Roof Layout (5 rows, 9 columns, requires Flower Pot)
+ROOF_LAYOUT = FieldLayout(
+    cols=9,
+    rows=5,
+    cell_w=111,
+    cell_h=116,
+    origin_x=70,
+    origin_y=124,
+    row_centers=LAND_ROW_CENTERS,
+    row_grounds=LAND_ROW_GROUNDS,
+    row_bounds=LAND_ROW_BOUNDS,
+    pool_rows=frozenset(),
+    is_pool=False,
+    is_roof=True,
 )

@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """Game configuration, display metrics, palettes, and filesystem paths.
-Zero hardcoded absolute paths; strictly resolved relative to project root.
+Values are dynamically sourced from `config/game_data.json` for centralized tuning.
 """
 
 from pathlib import Path
+from config.data_loader import get_balance
 
 # Filesystem layout
 BASE_DIR: Path = Path(__file__).resolve().parent.parent
@@ -19,11 +20,11 @@ MUSIC_TRACKS: dict[str, Path] = {
     "endless": BASE_DIR / "music_endless.mp3",
 }
 
-# Display & Engine Constants
-WIDTH: int = 1200
-HEIGHT: int = 760
-FPS: int = 60
-HUD_H: int = 92
+# Display & Engine Constants (loaded from config/game_data.json)
+WIDTH: int = int(get_balance("display", "width", 1200))
+HEIGHT: int = int(get_balance("display", "height", 760))
+FPS: int = int(get_balance("display", "fps", 60))
+HUD_H: int = int(get_balance("display", "hud_height", 92))
 
 # Default Land Grid Geometry
 GRID_X: int = 70
@@ -36,8 +37,8 @@ GRID_RIGHT: int = GRID_X + COLS * CELL_W
 GRID_BOTTOM: int = GRID_Y + ROWS * CELL_H
 
 # Timers
-NATURAL_SUN_INTERVAL: float = 8.5
-FIRST_WAVE_DELAY: float = 18.0
+NATURAL_SUN_INTERVAL: float = float(get_balance("economy", "day_sun_interval", 9.0))
+FIRST_WAVE_DELAY: float = float(get_balance("waves", "first_wave_delay", 14.0))
 
 # Color Palette
 C_GOLD = (235, 185, 52)

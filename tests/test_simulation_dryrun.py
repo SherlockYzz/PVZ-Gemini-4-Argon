@@ -35,14 +35,17 @@ class TestSimulationDryRun(unittest.TestCase):
             auto_sun_enabled=True,
         )
         world = start_level(0, session)
+        world.sun = 200  # 战斗耐久测试专用充足阳光
 
         # Plant peashooter at col 1, row 2
         session.active_seed_idx = 1
-        execute_plant_action(col=1, row=2, world=world, session=session)
+        p1, _ = execute_plant_action(col=1, row=2, world=world, session=session)
+        self.assertIsNotNone(p1)
 
         # Plant wallnut at col 4, row 2
         session.active_seed_idx = 2
-        execute_plant_action(col=4, row=2, world=world, session=session)
+        p2, _ = execute_plant_action(col=4, row=2, world=world, session=session)
+        self.assertIsNotNone(p2)
 
         # Spawn a zombie far to the right (x=1250)
         zombie = Zombie.create("basic", row=2, x=1250, y=world.layout.get_row_ground_y(2))
@@ -60,25 +63,26 @@ class TestSimulationDryRun(unittest.TestCase):
         print(f"Endurance test passed: Zombie took damage, final hp={zombie.hp:.1f}, world time={world.game_time:.1f}s")
 
     def test_pool_level_battle_simulation(self):
-        # 2. Start Pool level 10
+        # 2. Start Pool level 20 (3-1)
         session = Session(
-            current_level_idx=10,
+            current_level_idx=20,
             unlocked_plants={"sunflower", "peashooter", "lilypad", "cattail", "kernelpult"},
             selected_seeds=["lilypad", "cattail", "kernelpult", "sunflower"],
             unlocked_artifacts={"auto_sun_magnet"},
             auto_sun_enabled=True,
         )
-        world = start_level(10, session)
+        world = start_level(20, session)
+        world.sun = 500
         self.assertEqual(world.layout.rows, 6)
 
         # Plant Lilypad in pool row 2, col 3
         session.active_seed_idx = 0
-        p_pad = execute_plant_action(col=3, row=2, world=world, session=session)
+        p_pad, _ = execute_plant_action(col=3, row=2, world=world, session=session)
         self.assertIsNotNone(p_pad)
 
         # Plant Cattail on Lilypad
         session.active_seed_idx = 1
-        p_cat = execute_plant_action(col=3, row=2, world=world, session=session)
+        p_cat, _ = execute_plant_action(col=3, row=2, world=world, session=session)
         self.assertIsNotNone(p_cat)
 
         # Spawn water zombie at x=1200 in row 2

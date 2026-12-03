@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
 """Projectile kinematics, trajectories, homing physics, and impact resolution.
-Includes parabolic lobbing, Cattail homing, Torchwood igniting, and butter splat stuns.
+Includes parabolic lobbing, 5-way Starfruit stars, Cattail homing, Torchwood igniting,
+screendoor piercing, and butter splat stuns.
 """
 
 import math
 import random
+from config.data_loader import get_balance, t
 from domain.model.world import World
 from domain.model.projectile import Projectile
 from domain.model.particle import CombatParticle, FloatingText
@@ -26,26 +28,26 @@ def update_projectiles(world: World, dt: float) -> None:
 
 
 def _update_straight_projectile(proj: Projectile, world: World, dt: float) -> None:
-    step = proj.vx * dt
-    proj.x += step
-    proj.y += proj.vy * dt
-    proj.range_traveled += abs(step)
+    step_x = proj.vx * dt
+    step_y = proj.vy * dt
+    proj.x += step_x
+    proj.y += step_y
+    proj.range_traveled += math.hypot(step_x, step_y)
 
-    if proj.range_traveled >= proj.max_range or proj.x > 1250 or proj.x < -50:
+    if proj.range_traveled >= proj.max_range or proj.x > 1250 or proj.x < -50 or proj.y < -50 or proj.y > 800:
         proj.alive = False
         return
 
-    # Torchwood enhancement: turn peas into flaming firepeas
+    # 火炬树桩点燃豌豆（寒冰豌豆被融化为普通豌豆，普通豌豆升级为双倍伤害火球）
     if proj.bullet_type in ("pea", "snowpea"):
         for plant in world.get_plants_in_row(proj.row):
             if plant.spec_id == "torchwood" and abs(proj.x - plant.x) < 34:
                 if proj.bullet_type == "snowpea":
-                    # Frozen pea extinguished to normal pea
                     proj.bullet_type = "pea"
                 else:
-                    # Normal pea ignited into fiery flamepea with double damage!
                     proj.bullet_type = "firepea"
-                    proj.damage = max(proj.damage * 2.0, 40.0)
+                    mult = float(get_balance("combat", "fire_pea_damage_multiplier", 2.0))
+                    proj.damage = max(proj.damage * mult, 40.0)
                     world.particles.append(
                         CombatParticle(
                             kind="flame",
@@ -60,7 +62,6 @@ def _update_straight_projectile(proj: Projectile, world: World, dt: float) -> No
                     )
                 break
 
-    # Fiery trailing sparks for firepeas
     if proj.bullet_type == "firepea" and random.random() < 0.4:
         world.particles.append(
             CombatParticle(
@@ -75,30 +76,55 @@ def _update_straight_projectile(proj: Projectile, world: World, dt: float) -> No
             )
         )
 
-    # Collision with zombies in the same row
-    zombies = world.get_zombies_in_row(proj.row)
+    # 2D 斜向/竖向子弹（如杨桃五角星）检测全屏僵尸；纯水平直线子弹仅检测同行僵尸
+    is_2d = abs(proj.vy) > 1.0 or proj.bullet_type == "star"
+    zombies = world.zombies if is_2d else world.get_zombies_in_row(proj.row)
+
     for z in zombies:
-        if not z.is_alive or z.hypnotized or z.id in proj.hit_zombie_ids:
-            continue
-        # Snorkel underwater evasion against straight low bullets
-        if z.submerged and proj.bullet_type in ("pea", "snowpea", "firepea", "shroom"):
+        if not z.is_alive or z.hypnotized or z.underground or z.id in proj.hit_zombie_ids:
             continue
 
-        # Check collision threshold
-        if abs(proj.x - z.x) < 28:
+        # 潜水状态的潜水僵尸免疫平射子弹
+        if z.submerged and not z.eating:
+            continue
+
+        # 仙人掌防空刺只打击空中气球目标
+        if proj.bullet_type == "cactus_air" and not z.flying:
+            continue
+
+        # 空中气球僵尸免疫普通平射子弹，但杨桃五角星与仙人掌防空刺可刺破气球
+        if z.flying and proj.bullet_type not in ("star", "cactus_air"):
+            continue
+
+        if is_2d:
+            body_top = z.y - (135 if z.flying else 95)
+            body_bot = z.y + 15
+            hit = abs(proj.x - z.x) < 30 and (body_top <= proj.y <= body_bot)
+        else:
+            hit = abs(proj.x - z.x) < 28
+
+        if hit:
             proj.hit_zombie_ids.add(z.id)
-            
-            slow_sec = 4.0 if proj.bullet_type == "snowpea" else 0.0
-            if proj.bullet_type == "firepea":
-                z.slow_timer = 0.0  # Fire melts ice!
 
-            # Magic-shroom Magic Card: authentic charm & trick spell
+            if z.flying and proj.bullet_type in ("star", "cactus_air"):
+                z.balloon_popped = True
+                z.shield_hp = 0.0
+                pop_key = "combat.floating.star_pop_balloon" if proj.bullet_type == "star" else "combat.floating.cattail_pop_balloon"
+                world.floating_texts.append(FloatingText(t(pop_key), z.x, z.y - 65, (255, 225, 80)))
+
+            slow_sec = float(get_balance("combat", "snowpea_slow_duration", 4.0)) if proj.bullet_type in ("snowpea", "icy_fume") else 0.0
+            if proj.bullet_type == "firepea":
+                z.slow_timer = 0.0  # 火焰融化寒冰减速
+
             actual_damage = proj.damage
             if proj.bullet_type in ("magic_card", "card"):
-                # 35% chance to charm/hypnotize zombie!
-                if z.spec_id not in ("gargantuar",) and random.random() < 0.35:
+                hypno_chance = float(get_balance("combat", "magic_hypno_chance", 0.10))
+                sun_chance = float(get_balance("combat", "magic_sun_chance", 0.20))
+                crit_chance = float(get_balance("combat", "magic_crit_chance", 0.35))
+                elite_immune = ("gargantuar", "zomboni", "black_football", "jalapeno_zombie")
+                if z.spec_id not in elite_immune and random.random() < hypno_chance:
                     z.hypnotize()
-                    world.floating_texts.append(FloatingText("魔术戏法·反戈魅惑!", z.x, z.y - 30, (230, 130, 255)))
+                    world.floating_texts.append(FloatingText(t("combat.floating.magic_hypno"), z.x, z.y - 30, (230, 130, 255)))
                     for _ in range(8):
                         world.particles.append(
                             CombatParticle(
@@ -113,19 +139,62 @@ def _update_straight_projectile(proj: Projectile, world: World, dt: float) -> No
                             )
                         )
                 else:
-                    if random.random() < 0.5:
-                        world.sun += 25
-                        world.floating_texts.append(FloatingText("+25 阳光!", z.x, z.y - 25, (255, 235, 60)))
-                    else:
-                        actual_damage += 20.0
-                        world.floating_texts.append(FloatingText("暴击扑克!", z.x, z.y - 25, (255, 130, 190)))
+                    roll = random.random()
+                    if roll < sun_chance:
+                        sun_bonus = int(get_balance("combat", "magic_sun_bonus", 15))
+                        world.sun += sun_bonus
+                        world.floating_texts.append(FloatingText(t("combat.floating.magic_sun", sun=sun_bonus), z.x, z.y - 25, (255, 235, 60)))
+                    elif roll < sun_chance + crit_chance:
+                        actual_damage += float(get_balance("combat", "magic_crit_bonus", 22.0))
+                        world.floating_texts.append(FloatingText(t("combat.floating.magic_crit"), z.x, z.y - 25, (255, 130, 190)))
 
-            apply_damage(z, actual_damage, slow_duration=slow_sec)
+            # 喷雾、激光与莲藕导弹无视铁栅门护盾直接伤害本体
+            bypass_door = proj.bullet_type in ("fume", "icy_fume", "gloom", "laser", "lotus_missile") and z.shield_type == "door"
+            apply_damage(z, actual_damage, bypass_shield=bypass_door, slow_duration=slow_sec)
 
-            # Hit visual particle
-            color = (140, 220, 255) if proj.bullet_type == "snowpea" else (255, 120, 40) if proj.bullet_type == "firepea" else (180, 240, 100)
+            # 莲藕导弹：命中产生范围爆炸溅射并生成金橙火花粒子
+            if proj.bullet_type == "lotus_missile":
+                splash_dmg = float(get_balance("combat", "lotus_splash_damage", 45.0))
+                splash_rad = float(get_balance("combat", "lotus_splash_radius", 110.0))
+                splash_hits = 0
+                for oz in world.zombies:
+                    if oz is not z and oz.is_alive and not oz.hypnotized and not oz.underground and not oz.flying:
+                        if math.hypot(oz.x - proj.x, (oz.y - 28.0) - proj.y) <= splash_rad:
+                            apply_damage(oz, splash_dmg, bypass_shield=(oz.shield_type == "door"))
+                            splash_hits += 1
+                if splash_hits >= 1:
+                    world.floating_texts.append(FloatingText(t("combat.floating.lotus_boom"), proj.x, proj.y - 28, (255, 200, 70)))
+                for _ in range(10):
+                    world.particles.append(
+                        CombatParticle(
+                            kind="ash",
+                            x=proj.x + random.uniform(-16, 16),
+                            y=proj.y + random.uniform(-16, 16),
+                            vx=random.uniform(-90, 90),
+                            vy=random.uniform(-90, 90),
+                            color=(255, 175, 50),
+                            size=random.uniform(5.0, 9.0),
+                            lifetime=0.28,
+                        )
+                    )
+
+            color = (
+                (140, 220, 255) if proj.bullet_type in ("snowpea", "icy_fume")
+                else (255, 120, 40) if proj.bullet_type in ("firepea", "lotus_missile")
+                else (255, 235, 80) if proj.bullet_type == "star"
+                else (180, 240, 100)
+            )
             world.particles.append(
-                CombatParticle(kind="splat", x=proj.x, y=proj.y, vx=random.uniform(-40, 40), vy=random.uniform(-40, 40), color=color, size=6.0, lifetime=0.2)
+                CombatParticle(
+                    kind="splat",
+                    x=proj.x,
+                    y=proj.y,
+                    vx=random.uniform(-40, 40),
+                    vy=random.uniform(-40, 40),
+                    color=color,
+                    size=6.0,
+                    lifetime=0.2,
+                )
             )
 
             if not proj.piercing:
@@ -137,13 +206,11 @@ def _update_lobbed_projectile(proj: Projectile, world: World, dt: float) -> None
     proj.flight_t += dt / max(0.01, proj.flight_duration)
     t = min(1.0, proj.flight_t)
 
-    # Parabolic trajectory
     proj.x = lerp(proj.start_x, proj.target_x, t)
     arc_y = 4.0 * proj.arc_height * t * (1.0 - t)
     proj.y = lerp(proj.start_y, proj.target_y, t) - arc_y
 
     if t >= 1.0:
-        # Explode / Impact at target
         proj.alive = False
         _detonate_lobbed_impact(proj, world)
 
@@ -152,65 +219,72 @@ def _detonate_lobbed_impact(proj: Projectile, world: World) -> None:
     tx, ty = proj.target_x, proj.target_y
     bullet_type = proj.bullet_type
 
-    # Heavy Cob Cannon detonation
     if bullet_type in ("cob", "cob_missile"):
         world.shake.trigger(magnitude=14.0, duration=0.4)
         for z in world.zombies:
-            if z.is_alive and not z.hypnotized:
-                dist = math.hypot(z.x - tx, z.y - ty)
-                if dist < 170.0:
+            if z.is_alive and not z.hypnotized and not z.underground:
+                if math.hypot(z.x - tx, z.y - ty) < 170.0:
                     apply_damage(z, 1800.0, is_ash=True)
+        for _ in range(18):
+            world.particles.append(
+                CombatParticle(
+                    kind="ash",
+                    x=tx + random.uniform(-65, 65),
+                    y=ty + random.uniform(-65, 65),
+                    vx=random.uniform(-110, 110),
+                    vy=random.uniform(-110, 110),
+                    color=(255, 160, 40),
+                    size=random.uniform(8, 15),
+                    lifetime=0.45,
+                )
+            )
         return
 
-    # Normal catapult impacts (cabbage, kernel, butter, melon, wintermelon)
-    # Catapults can hit submerged snorkel zombies directly!
-    target_row = proj.row
-    zombies_in_row = world.get_zombies_in_row(target_row)
-
-    # Find primary target closest to landing spot
+    # 常规抛投命中（可越过铁栅门护盾直击本体）
+    zombies_in_row = world.get_zombies_in_row(proj.row)
     primary_zombie = None
     min_dist = 9999.0
     for z in zombies_in_row:
-        if z.is_alive and not z.hypnotized:
+        if z.is_alive and not z.hypnotized and not z.underground and not z.flying:
             d = abs(z.x - tx)
-            if d < min_dist and d < 55.0:
+            if d < min_dist and d < 60.0:
                 min_dist = d
                 primary_zombie = z
 
-    butter_duration = 4.0 if bullet_type == "butter" else 0.0
-    slow_duration = 5.0 if bullet_type == "wintermelon" else 0.0
+    butter_duration = float(get_balance("combat", "butter_stun_duration", 4.0)) if bullet_type == "butter" else 0.0
+    slow_duration = float(get_balance("combat", "winter_slow_duration", 5.0)) if bullet_type in ("wintermelon", "winter_melon") else 0.0
 
     if primary_zombie:
         apply_damage(
             primary_zombie,
             proj.damage,
+            bypass_shield=(primary_zombie.shield_type == "door"),
             butter_duration=butter_duration,
             slow_duration=slow_duration,
         )
         if butter_duration > 0:
-            world.floating_texts.append(FloatingText("黄油定身!", primary_zombie.x, primary_zombie.y - 30, (255, 230, 80)))
+            world.floating_texts.append(FloatingText(t("combat.floating.butter_stun"), primary_zombie.x, primary_zombie.y - 30, (255, 230, 80)))
 
-    # Splash damage for melon and wintermelon
-    if bullet_type in ("melon", "wintermelon"):
-        splash_dmg = 26.0
+    # 西瓜 / 冰西瓜范围溅射伤害
+    if bullet_type in ("melon", "wintermelon", "winter_melon"):
+        splash_dmg = float(get_balance("combat", "melon_splash_damage", 26.0))
+        splash_rad = float(get_balance("combat", "melon_splash_radius", 110.0))
         for z in world.zombies:
-            if z.is_alive and not z.hypnotized and z != primary_zombie:
-                dist = math.hypot(z.x - tx, z.y - ty)
-                if dist < 110.0:
-                    apply_damage(z, splash_dmg, slow_duration=slow_duration)
+            if z.is_alive and not z.hypnotized and not z.underground and not z.flying and z != primary_zombie:
+                if math.hypot(z.x - tx, z.y - ty) < splash_rad:
+                    apply_damage(z, splash_dmg, bypass_shield=(z.shield_type == "door"), slow_duration=slow_duration)
 
 
 def _update_homing_projectile(proj: Projectile, world: World, dt: float) -> None:
-    # 1. Target candidate selection: prioritize flying balloons, then frontmost zombie
     best_target = None
     if proj.target_zombie_id is not None:
         for z in world.zombies:
-            if z.id == proj.target_zombie_id and z.is_alive and not z.hypnotized:
+            if z.id == proj.target_zombie_id and z.is_alive and not z.hypnotized and not z.underground:
                 best_target = z
                 break
 
     if not best_target:
-        candidates = [z for z in world.zombies if z.is_alive and not z.hypnotized]
+        candidates = [z for z in world.zombies if z.is_alive and not z.hypnotized and not z.underground]
         if candidates:
             flying = [z for z in candidates if z.flying]
             if flying:
@@ -220,7 +294,6 @@ def _update_homing_projectile(proj: Projectile, world: World, dt: float) -> None
             if best_target:
                 proj.target_zombie_id = best_target.id
 
-    # 2. Homing steering toward target torso / balloon
     if best_target:
         target_y = best_target.y - (110 if best_target.flying else 50)
         dx = best_target.x - proj.x
@@ -233,7 +306,6 @@ def _update_homing_projectile(proj: Projectile, world: World, dt: float) -> None
         else:
             desired_vx, desired_vy = speed, 0.0
 
-        # High-responsiveness navigation: never orbits!
         steer = min(1.0, dt * 18.0)
         proj.vx = lerp(proj.vx, desired_vx, steer)
         proj.vy = lerp(proj.vy, desired_vy, steer)
@@ -245,9 +317,8 @@ def _update_homing_projectile(proj: Projectile, world: World, dt: float) -> None
         proj.alive = False
         return
 
-    # 3. Collision resolution against all enemy zombies (torso, balloon, body)
     for z in world.zombies:
-        if not z.is_alive or z.hypnotized:
+        if not z.is_alive or z.hypnotized or z.underground:
             continue
 
         body_top = z.y - (145 if z.flying else 95)
@@ -259,15 +330,23 @@ def _update_homing_projectile(proj: Projectile, world: World, dt: float) -> None
             is_hit = True
 
         if is_hit:
-            # Cattail pops balloon zombies!
             if z.flying:
                 z.balloon_popped = True
                 z.shield_hp = 0.0
-                world.floating_texts.append(FloatingText("气球刺破!", z.x, z.y - 65, (255, 200, 80)))
+                world.floating_texts.append(FloatingText(t("combat.floating.cattail_pop_balloon"), z.x, z.y - 65, (255, 200, 80)))
 
             apply_damage(z, proj.damage)
             proj.alive = False
             world.particles.append(
-                CombatParticle(kind="splat", x=proj.x, y=proj.y, vx=random.uniform(-20, 20), vy=random.uniform(-20, 20), color=(240, 140, 180), size=6.0, lifetime=0.18)
+                CombatParticle(
+                    kind="splat",
+                    x=proj.x,
+                    y=proj.y,
+                    vx=random.uniform(-20, 20),
+                    vy=random.uniform(-20, 20),
+                    color=(240, 140, 180),
+                    size=6.0,
+                    lifetime=0.18,
+                )
             )
             break

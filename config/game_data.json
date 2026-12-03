@@ -1,0 +1,3053 @@
+{
+  "balance": {
+    "display": {
+      "width": 1200,
+      "height": 760,
+      "fps": 60,
+      "hud_height": 92,
+      "defeat_line_offset": 35,
+      "world_default_sun": 50,
+      "world_default_natural_sun_timer": 6.0
+    },
+    "economy": {
+      "day_sun_interval": 9.0,
+      "night_sun_interval": 15.0,
+      "sky_sun_value": 25,
+      "sun_fall_speed": 140.0,
+      "auto_collect_delay": 0.25,
+      "sun_vault_bonus": 50,
+      "golden_mower_bonus": 200,
+      "endless_wave_sun_bonus": 150,
+      "sunshroom_grow_age": 30.0,
+      "sunshroom_small_yield": 15,
+      "sunshroom_big_yield": 25
+    },
+    "combat": {
+      "slow_speed_multiplier": 0.5,
+      "slow_bite_multiplier": 0.5,
+      "fire_pea_damage_multiplier": 2.0,
+      "melon_splash_damage": 50.0,
+      "melon_splash_radius": 110.0,
+      "butter_stun_duration": 4.0,
+      "winter_slow_duration": 5.0,
+      "snowpea_slow_duration": 4.0,
+      "ice_shroom_freeze_duration": 4.0,
+      "ice_shroom_slow_duration": 10.0,
+      "squash_jump_duration": 0.45,
+      "squash_trigger_range": 95.0,
+      "squash_impact_radius": 70.0,
+      "squash_damage": 1800.0,
+      "vault_duration": 0.45,
+      "vault_post_speed": 18.0,
+      "gargantuar_smash_interval": 1.2,
+      "gargantuar_smash_damage": 1800.0,
+      "gargantuar_spikerock_smash_damage": 300.0,
+      "spikeweed_dps": 45.0,
+      "spikerock_dps": 95.0,
+      "digger_underground_speed": 38.0,
+      "digger_stun_duration": 1.0,
+      "jackbox_explosion_radius": 115.0,
+      "blover_push_distance": 36.0,
+      "blover_slow_duration": 4.0,
+      "scaredy_fear_radius": 155.0,
+      "chomper_attack_delay": 0.45,
+      "chomper_digest_seconds": 12.0,
+      "chomper_gargantuar_damage": 550.0,
+      "chomper_gargantuar_cooldown": 3.0,
+      "magic_hypno_chance": 0.1,
+      "magic_crit_bonus": 22.0,
+      "magic_sun_bonus": 15,
+      "agave_execute_hp": 110.0,
+      "plantern_fog_radius": 240.0,
+      "magnet_cooldown": 8.5,
+      "magnet_range": 360.0,
+      "gravebuster_duration": 3.2,
+      "gravebuster_sun_reward": 25,
+      "blover_fog_clear_duration": 9.0,
+      "dancing_summon_interval": 13.5,
+      "jalapeno_zombie_fuse": 13.0,
+      "ice_trail_duration": 22.0,
+      "zomboni_spikerock_cost_hp": 450.0,
+      "magic_sun_chance": 0.2,
+      "magic_crit_chance": 0.35,
+      "bigchomper_digest_seconds": 7.5,
+      "bigchomper_gargantuar_damage": 750.0,
+      "bigchomper_gargantuar_cooldown": 2.5,
+      "tenmannut_reflect_dps": 65.0,
+      "zomboni_tenmannut_cost_hp": 1800.0,
+      "lotus_splash_damage": 45.0,
+      "lotus_splash_radius": 110.0,
+      "jalapeno_zombie_damage": 650.0
+    },
+    "waves": {
+      "first_wave_delay": 16.0,
+      "early_interval_min": 8.0,
+      "early_interval_max": 11.5,
+      "mid_pause_ratio": 0.55,
+      "mid_pause_extra": 12.0,
+      "normal_interval_min": 3.3,
+      "normal_interval_max": 6.0,
+      "endless_base_count": 14,
+      "endless_per_wave_count": 6,
+      "endless_max_count": 65
+    }
+  },
+  "unlock_order": [
+    "sunflower",
+    "peashooter",
+    "wallnut",
+    "potatomine",
+    "snowpea",
+    "cherrybomb",
+    "repeater",
+    "squash",
+    "chomper",
+    "threepeater",
+    "splitpea",
+    "puffshroom",
+    "sunshroom",
+    "gravebuster",
+    "fumeshroom",
+    "scaredyshroom",
+    "snowrepeater",
+    "hypnoshroom",
+    "iceshroom",
+    "doomshroom",
+    "magicshroom",
+    "icyfume",
+    "jalapeno",
+    "lilypad",
+    "tanglekelp",
+    "spikeweed",
+    "bigchomper",
+    "torchwood",
+    "tallnut",
+    "cabbagepult",
+    "kernelpult",
+    "garlic",
+    "twinsunflower",
+    "gloomshroom",
+    "seashroom",
+    "plantern",
+    "cactus",
+    "blover",
+    "magnetshroom",
+    "tenmannut",
+    "pumpkin",
+    "starfruit",
+    "cattail",
+    "spikerock",
+    "gatlingpea",
+    "flowerpot",
+    "melonpult",
+    "wintermelon",
+    "lotusroot",
+    "agave",
+    "laserbean",
+    "cobcannon"
+  ],
+  "plants": {
+    "sunflower": {
+      "cost": 50,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "PRODUCER",
+        "interval": 7.5,
+        "first_interval": 3.2,
+        "damage": 20.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "peashooter": {
+      "cost": 100,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "SHOOTER",
+        "interval": 1.35,
+        "first_interval": null,
+        "damage": 24.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "wallnut": {
+      "cost": 50,
+      "cooldown": 20.0,
+      "max_hp": 4000.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "DEFENDER",
+        "interval": 1.4,
+        "first_interval": null,
+        "damage": 20.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "snowpea": {
+      "cost": 175,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "SHOOTER",
+        "interval": 1.35,
+        "first_interval": null,
+        "damage": 30.0,
+        "bullet_type": "snowpea",
+        "freeze": true,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "potatomine": {
+      "cost": 25,
+      "cooldown": 20.0,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "EXPLODER",
+        "interval": 1.4,
+        "first_interval": null,
+        "damage": 1800.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 82.0,
+        "produce_sun": 25,
+        "delay": 10.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "repeater": {
+      "cost": 200,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "SHOOTER",
+        "interval": 1.35,
+        "first_interval": null,
+        "damage": 24.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 2,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "threepeater": {
+      "cost": 325,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "SHOOTER",
+        "interval": 1.35,
+        "first_interval": null,
+        "damage": 28.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 1,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "squash": {
+      "cost": 50,
+      "cooldown": 20.0,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "EXPLODER",
+        "interval": 1.4,
+        "first_interval": null,
+        "damage": 1800.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 85.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "cherrybomb": {
+      "cost": 150,
+      "cooldown": 25.0,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "EXPLODER",
+        "interval": 1.4,
+        "first_interval": null,
+        "damage": 1800.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 165.0,
+        "produce_sun": 25,
+        "delay": 1.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "chomper": {
+      "cost": 150,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "MELEE",
+        "interval": 1.5,
+        "first_interval": null,
+        "damage": 1800.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "puffshroom": {
+      "cost": 0,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "SHOOTER",
+        "interval": 1.35,
+        "first_interval": null,
+        "damage": 24.0,
+        "bullet_type": "mushroom",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "sunshroom": {
+      "cost": 25,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "PRODUCER",
+        "interval": 7.5,
+        "first_interval": 3.2,
+        "damage": 20.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 15,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "fumeshroom": {
+      "cost": 75,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "AURA",
+        "interval": 1.35,
+        "first_interval": null,
+        "damage": 30.0,
+        "bullet_type": "fume",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "scaredyshroom": {
+      "cost": 25,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "SHOOTER",
+        "interval": 1.35,
+        "first_interval": null,
+        "damage": 24.0,
+        "bullet_type": "mushroom",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "spikeweed": {
+      "cost": 100,
+      "cooldown": 7.5,
+      "max_hp": 450.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "AURA",
+        "interval": 0.45,
+        "first_interval": null,
+        "damage": 22.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "hypnoshroom": {
+      "cost": 75,
+      "cooldown": 15.0,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "SPECIAL",
+        "interval": 1.4,
+        "first_interval": null,
+        "damage": 20.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "iceshroom": {
+      "cost": 75,
+      "cooldown": 25.0,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "SPECIAL",
+        "interval": 1.4,
+        "first_interval": null,
+        "damage": 20.0,
+        "bullet_type": "pea",
+        "freeze": true,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.8,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "doomshroom": {
+      "cost": 125,
+      "cooldown": 25.0,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "EXPLODER",
+        "interval": 1.4,
+        "first_interval": null,
+        "damage": 3000.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 280.0,
+        "produce_sun": 25,
+        "delay": 1.1,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "jalapeno": {
+      "cost": 125,
+      "cooldown": 25.0,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "EXPLODER",
+        "interval": 1.4,
+        "first_interval": null,
+        "damage": 1800.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.8,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "lilypad": {
+      "cost": 25,
+      "cooldown": 5.0,
+      "max_hp": 300.0,
+      "placement": "CARRIER",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "DEFENDER",
+        "interval": 1.4,
+        "first_interval": null,
+        "damage": 20.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "tanglekelp": {
+      "cost": 25,
+      "cooldown": 20.0,
+      "max_hp": 300.0,
+      "placement": "WATER_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "MELEE",
+        "interval": 0.2,
+        "first_interval": null,
+        "damage": 1800.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "blover": {
+      "cost": 100,
+      "cooldown": 15.0,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "SPECIAL",
+        "interval": 1.4,
+        "first_interval": null,
+        "damage": 20.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.9,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "cabbagepult": {
+      "cost": 100,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "LOBBER",
+        "interval": 2.3,
+        "first_interval": null,
+        "damage": 48.0,
+        "bullet_type": "cabbage",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "kernelpult": {
+      "cost": 100,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "LOBBER",
+        "interval": 2.0,
+        "first_interval": null,
+        "damage": 34.0,
+        "bullet_type": "kernel",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.3,
+        "butter_damage": 75.0
+      }
+    },
+    "melonpult": {
+      "cost": 300,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "LOBBER",
+        "interval": 2.45,
+        "first_interval": null,
+        "damage": 115.0,
+        "bullet_type": "melon",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 90.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "wintermelon": {
+      "cost": 500,
+      "cooldown": 15.0,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "LOBBER",
+        "interval": 2.3,
+        "first_interval": null,
+        "damage": 135.0,
+        "bullet_type": "wintermelon",
+        "freeze": true,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 95.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "torchwood": {
+      "cost": 175,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "SPECIAL",
+        "interval": 1.4,
+        "first_interval": null,
+        "damage": 20.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "tallnut": {
+      "cost": 125,
+      "cooldown": 20.0,
+      "max_hp": 8000.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "DEFENDER",
+        "interval": 1.4,
+        "first_interval": null,
+        "damage": 20.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "garlic": {
+      "cost": 50,
+      "cooldown": 7.5,
+      "max_hp": 400.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "SPECIAL",
+        "interval": 1.4,
+        "first_interval": null,
+        "damage": 20.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "starfruit": {
+      "cost": 125,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "SPECIAL",
+        "interval": 1.35,
+        "first_interval": null,
+        "damage": 26.0,
+        "bullet_type": "star",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "twinsunflower": {
+      "cost": 150,
+      "cooldown": 15.0,
+      "max_hp": 300.0,
+      "placement": "UPGRADE_SUN",
+      "upgrade_from": "sunflower",
+      "behavior": {
+        "kind": "PRODUCER",
+        "interval": 7.5,
+        "first_interval": 3.2,
+        "damage": 20.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 50,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "gatlingpea": {
+      "cost": 250,
+      "cooldown": 15.0,
+      "max_hp": 300.0,
+      "placement": "UPGRADE_REPEATER",
+      "upgrade_from": "repeater",
+      "behavior": {
+        "kind": "SHOOTER",
+        "interval": 1.3,
+        "first_interval": null,
+        "damage": 30.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 4,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "cattail": {
+      "cost": 225,
+      "cooldown": 15.0,
+      "max_hp": 300.0,
+      "placement": "UPGRADE_LILYPAD",
+      "upgrade_from": "lilypad",
+      "behavior": {
+        "kind": "HOMING",
+        "interval": 1.25,
+        "first_interval": null,
+        "damage": 32.0,
+        "bullet_type": "cattail_spike",
+        "freeze": false,
+        "burst_count": 2,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "spikerock": {
+      "cost": 125,
+      "cooldown": 20.0,
+      "max_hp": 900.0,
+      "placement": "UPGRADE_SPIKEWEED",
+      "upgrade_from": "spikeweed",
+      "behavior": {
+        "kind": "AURA",
+        "interval": 0.8,
+        "first_interval": null,
+        "damage": 60.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "gloomshroom": {
+      "cost": 150,
+      "cooldown": 15.0,
+      "max_hp": 400.0,
+      "placement": "UPGRADE_FUMESHROOM",
+      "upgrade_from": "fumeshroom",
+      "behavior": {
+        "kind": "AURA",
+        "interval": 1.55,
+        "first_interval": null,
+        "damage": 95.0,
+        "bullet_type": "gloom",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 155.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "splitpea": {
+      "cost": 125,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "SHOOTER",
+        "interval": 1.35,
+        "first_interval": null,
+        "damage": 24.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "cobcannon": {
+      "cost": 500,
+      "cooldown": 35.0,
+      "max_hp": 900.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "LOBBER",
+        "interval": 20.0,
+        "first_interval": null,
+        "damage": 1800.0,
+        "bullet_type": "cob_missile",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 170.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "magicshroom": {
+      "cost": 200,
+      "cooldown": 12.0,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "SHOOTER",
+        "interval": 1.65,
+        "first_interval": null,
+        "damage": 28.0,
+        "bullet_type": "magic_card",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "agave": {
+      "cost": 200,
+      "cooldown": 12.0,
+      "max_hp": 600.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "MELEE",
+        "interval": 1.45,
+        "first_interval": null,
+        "damage": 75.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "laserbean": {
+      "cost": 200,
+      "cooldown": 10.0,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "AURA",
+        "interval": 1.55,
+        "first_interval": null,
+        "damage": 95.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 55.0
+      }
+    },
+    "pumpkin": {
+      "cost": 125,
+      "cooldown": 25.0,
+      "max_hp": 4000.0,
+      "placement": "PROTECTOR",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "DEFENDER",
+        "interval": 1.0,
+        "first_interval": null,
+        "damage": 0.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 0,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 0.0
+      }
+    },
+    "cactus": {
+      "cost": 125,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "SHOOTER",
+        "interval": 1.25,
+        "first_interval": null,
+        "damage": 32.0,
+        "bullet_type": "cactus_spike",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 0,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 0.0
+      }
+    },
+    "plantern": {
+      "cost": 25,
+      "cooldown": 20.0,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "SPECIAL",
+        "interval": 1.0,
+        "first_interval": null,
+        "damage": 0.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 240.0,
+        "produce_sun": 0,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 0.0
+      }
+    },
+    "magnetshroom": {
+      "cost": 100,
+      "cooldown": 12.0,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "SPECIAL",
+        "interval": 12.0,
+        "first_interval": 0.5,
+        "damage": 0.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 330.0,
+        "produce_sun": 0,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 0.0
+      }
+    },
+    "gravebuster": {
+      "cost": 75,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "placement": "GRAVE_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "SPECIAL",
+        "interval": 1.0,
+        "first_interval": null,
+        "damage": 0.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 25,
+        "delay": 3.2,
+        "butter_chance": 0.0,
+        "butter_damage": 0.0
+      }
+    },
+    "flowerpot": {
+      "cost": 25,
+      "cooldown": 5.0,
+      "max_hp": 300.0,
+      "placement": "ROOF_CARRIER",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "DEFENDER",
+        "interval": 1.0,
+        "first_interval": null,
+        "damage": 0.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 0,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 0.0
+      }
+    },
+    "seashroom": {
+      "cost": 0,
+      "cooldown": 12.0,
+      "max_hp": 300.0,
+      "placement": "WATER_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "SHOOTER",
+        "interval": 1.35,
+        "first_interval": null,
+        "damage": 24.0,
+        "bullet_type": "mushroom",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 0,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 0.0
+      }
+    },
+    "icyfume": {
+      "cost": 175,
+      "cooldown": 12.0,
+      "max_hp": 300.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "AURA",
+        "interval": 1.35,
+        "first_interval": null,
+        "damage": 44.0,
+        "bullet_type": "icy_fume",
+        "freeze": true,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 0,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 0.0
+      }
+    },
+    "snowrepeater": {
+      "cost": 250,
+      "cooldown": 10.0,
+      "max_hp": 350.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "SHOOTER",
+        "interval": 1.35,
+        "first_interval": null,
+        "damage": 26.0,
+        "bullet_type": "snowpea",
+        "freeze": true,
+        "burst_count": 2,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 0,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 0.0
+      }
+    },
+    "bigchomper": {
+      "cost": 225,
+      "cooldown": 12.0,
+      "max_hp": 1200.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "MELEE",
+        "interval": 1.5,
+        "first_interval": null,
+        "damage": 1800.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 105.0,
+        "produce_sun": 0,
+        "delay": 0.35,
+        "butter_chance": 0.0,
+        "butter_damage": 0.0
+      }
+    },
+    "tenmannut": {
+      "cost": 200,
+      "cooldown": 22.0,
+      "max_hp": 9000.0,
+      "placement": "LAND_ONLY",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "DEFENDER",
+        "interval": 1.0,
+        "first_interval": null,
+        "damage": 65.0,
+        "bullet_type": "pea",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 0.0,
+        "produce_sun": 0,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 0.0
+      }
+    },
+    "lotusroot": {
+      "cost": 325,
+      "cooldown": 12.0,
+      "max_hp": 450.0,
+      "placement": "AQUATIC",
+      "upgrade_from": null,
+      "behavior": {
+        "kind": "SHOOTER",
+        "interval": 1.75,
+        "first_interval": null,
+        "damage": 90.0,
+        "bullet_type": "lotus_missile",
+        "freeze": false,
+        "burst_count": 1,
+        "rows_spread": 0,
+        "area_radius": 110.0,
+        "produce_sun": 0,
+        "delay": 0.0,
+        "butter_chance": 0.0,
+        "butter_damage": 0.0
+      }
+    }
+  },
+  "zombies": {
+    "basic": {
+      "max_hp": 200,
+      "speed": 18.0,
+      "damage": 100.0,
+      "is_water": false,
+      "shield_hp": 0.0,
+      "shield_type": null,
+      "can_vault": false,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 10
+    },
+    "flag": {
+      "max_hp": 200,
+      "speed": 22.0,
+      "damage": 100.0,
+      "is_water": false,
+      "shield_hp": 0.0,
+      "shield_type": null,
+      "can_vault": false,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 15
+    },
+    "cone": {
+      "max_hp": 200,
+      "speed": 17.0,
+      "damage": 100.0,
+      "is_water": false,
+      "shield_hp": 370,
+      "shield_type": "cone",
+      "can_vault": false,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 25
+    },
+    "bucket": {
+      "max_hp": 200,
+      "speed": 15.0,
+      "damage": 100.0,
+      "is_water": false,
+      "shield_hp": 950.0,
+      "shield_type": "bucket",
+      "can_vault": false,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 50
+    },
+    "runner": {
+      "max_hp": 180,
+      "speed": 30.0,
+      "damage": 100.0,
+      "is_water": false,
+      "shield_hp": 0.0,
+      "shield_type": null,
+      "can_vault": false,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 20
+    },
+    "pole": {
+      "max_hp": 420.0,
+      "speed": 30.0,
+      "damage": 100.0,
+      "is_water": false,
+      "shield_hp": 0.0,
+      "shield_type": null,
+      "can_vault": true,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 35
+    },
+    "newspaper": {
+      "max_hp": 200,
+      "speed": 14.0,
+      "damage": 105.0,
+      "is_water": false,
+      "shield_hp": 150,
+      "shield_type": "paper",
+      "can_vault": false,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 30
+    },
+    "screendoor": {
+      "max_hp": 200,
+      "speed": 16.5,
+      "damage": 100.0,
+      "is_water": false,
+      "shield_hp": 780.0,
+      "shield_type": "door",
+      "can_vault": false,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 45
+    },
+    "football": {
+      "max_hp": 200,
+      "speed": 24.0,
+      "damage": 125.0,
+      "is_water": false,
+      "shield_hp": 850.0,
+      "shield_type": "football_helmet",
+      "can_vault": false,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 65
+    },
+    "ducky": {
+      "max_hp": 200,
+      "speed": 18.0,
+      "damage": 100.0,
+      "is_water": true,
+      "shield_hp": 0.0,
+      "shield_type": null,
+      "can_vault": false,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 20
+    },
+    "snorkel": {
+      "max_hp": 200,
+      "speed": 20.0,
+      "damage": 100.0,
+      "is_water": true,
+      "shield_hp": 0.0,
+      "shield_type": null,
+      "can_vault": false,
+      "can_dive": true,
+      "can_dig": false,
+      "score": 40
+    },
+    "dolphin": {
+      "max_hp": 420.0,
+      "speed": 33.0,
+      "damage": 105.0,
+      "is_water": true,
+      "shield_hp": 0.0,
+      "shield_type": null,
+      "can_vault": true,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 45
+    },
+    "gargantuar": {
+      "max_hp": 2600.0,
+      "speed": 10.5,
+      "damage": 1800.0,
+      "is_water": false,
+      "shield_hp": 0.0,
+      "shield_type": null,
+      "can_vault": false,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 150
+    },
+    "imp": {
+      "max_hp": 100,
+      "speed": 36.0,
+      "damage": 100.0,
+      "is_water": false,
+      "shield_hp": 0.0,
+      "shield_type": null,
+      "can_vault": false,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 15
+    },
+    "balloon": {
+      "max_hp": 200,
+      "speed": 17.0,
+      "damage": 100.0,
+      "is_water": false,
+      "shield_hp": 20,
+      "shield_type": "balloon",
+      "can_vault": false,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 30
+    },
+    "jackbox": {
+      "max_hp": 380.0,
+      "speed": 26.0,
+      "damage": 100.0,
+      "is_water": false,
+      "shield_hp": 0.0,
+      "shield_type": null,
+      "can_vault": false,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 40
+    },
+    "digger": {
+      "max_hp": 200,
+      "speed": 21.0,
+      "damage": 100.0,
+      "is_water": false,
+      "shield_hp": 100,
+      "shield_type": "helmet",
+      "can_vault": false,
+      "can_dive": false,
+      "can_dig": true,
+      "score": 45
+    },
+    "backup": {
+      "max_hp": 200.0,
+      "speed": 22.0,
+      "damage": 100.0,
+      "is_water": false,
+      "shield_hp": 0.0,
+      "shield_type": null,
+      "can_vault": false,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 20
+    },
+    "dancing": {
+      "max_hp": 420.0,
+      "speed": 20.0,
+      "damage": 100.0,
+      "is_water": false,
+      "shield_hp": 0.0,
+      "shield_type": null,
+      "can_vault": false,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 60
+    },
+    "zomboni": {
+      "max_hp": 1050.0,
+      "speed": 13.5,
+      "damage": 9999.0,
+      "is_water": false,
+      "shield_hp": 0.0,
+      "shield_type": null,
+      "can_vault": false,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 90
+    },
+    "black_football": {
+      "max_hp": 280.0,
+      "speed": 25.0,
+      "damage": 125.0,
+      "is_water": false,
+      "shield_hp": 1200.0,
+      "shield_type": "football_helmet",
+      "can_vault": false,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 100
+    },
+    "cone_ducky": {
+      "max_hp": 200.0,
+      "speed": 18.0,
+      "damage": 100.0,
+      "is_water": true,
+      "shield_hp": 370.0,
+      "shield_type": "cone",
+      "can_vault": false,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 30
+    },
+    "bucket_ducky": {
+      "max_hp": 200.0,
+      "speed": 16.0,
+      "damage": 100.0,
+      "is_water": true,
+      "shield_hp": 950.0,
+      "shield_type": "bucket",
+      "can_vault": false,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 55
+    },
+    "trash": {
+      "max_hp": 200.0,
+      "speed": 17.5,
+      "damage": 100.0,
+      "is_water": false,
+      "shield_hp": 650.0,
+      "shield_type": "door",
+      "can_vault": false,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 40
+    },
+    "jalapeno_zombie": {
+      "max_hp": 360.0,
+      "speed": 21.0,
+      "damage": 100.0,
+      "is_water": false,
+      "shield_hp": 0.0,
+      "shield_type": null,
+      "can_vault": false,
+      "can_dive": false,
+      "can_dig": false,
+      "score": 50
+    }
+  },
+  "levels": [
+    {
+      "id": 0,
+      "chapter": 0,
+      "initial_sun": 50,
+      "zombie_count": 7,
+      "zombie_weights": {
+        "basic": 1.0
+      },
+      "theme": "day",
+      "flag_waves": 1,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 1,
+      "chapter": 0,
+      "initial_sun": 50,
+      "zombie_count": 10,
+      "zombie_weights": {
+        "basic": 0.78,
+        "cone": 0.22
+      },
+      "theme": "day",
+      "flag_waves": 1,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 2,
+      "chapter": 0,
+      "initial_sun": 50,
+      "zombie_count": 13,
+      "zombie_weights": {
+        "basic": 0.58,
+        "cone": 0.34,
+        "flag": 0.08
+      },
+      "theme": "day",
+      "flag_waves": 2,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 3,
+      "chapter": 0,
+      "initial_sun": 50,
+      "zombie_count": 16,
+      "zombie_weights": {
+        "basic": 0.48,
+        "cone": 0.28,
+        "pole": 0.2,
+        "flag": 0.04
+      },
+      "theme": "day",
+      "flag_waves": 2,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 4,
+      "chapter": 0,
+      "initial_sun": 50,
+      "zombie_count": 18,
+      "zombie_weights": {
+        "basic": 0.42,
+        "cone": 0.3,
+        "bucket": 0.14,
+        "pole": 0.14
+      },
+      "theme": "dusk",
+      "flag_waves": 2,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 5,
+      "chapter": 0,
+      "initial_sun": 50,
+      "zombie_count": 20,
+      "zombie_weights": {
+        "basic": 0.36,
+        "cone": 0.28,
+        "bucket": 0.18,
+        "pole": 0.12,
+        "runner": 0.06
+      },
+      "theme": "day",
+      "flag_waves": 2,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 6,
+      "chapter": 0,
+      "initial_sun": 50,
+      "zombie_count": 22,
+      "zombie_weights": {
+        "basic": 0.3,
+        "cone": 0.26,
+        "bucket": 0.2,
+        "pole": 0.12,
+        "runner": 0.12
+      },
+      "theme": "day",
+      "flag_waves": 2,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 7,
+      "chapter": 0,
+      "initial_sun": 50,
+      "zombie_count": 25,
+      "zombie_weights": {
+        "basic": 0.26,
+        "cone": 0.26,
+        "bucket": 0.2,
+        "pole": 0.14,
+        "runner": 0.14
+      },
+      "theme": "dusk",
+      "flag_waves": 2,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 8,
+      "chapter": 0,
+      "initial_sun": 50,
+      "zombie_count": 28,
+      "zombie_weights": {
+        "basic": 0.22,
+        "cone": 0.24,
+        "bucket": 0.22,
+        "pole": 0.14,
+        "runner": 0.1,
+        "football": 0.08
+      },
+      "theme": "dusk",
+      "flag_waves": 3,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 9,
+      "chapter": 0,
+      "initial_sun": 75,
+      "zombie_count": 34,
+      "zombie_weights": {
+        "basic": 0.2,
+        "cone": 0.22,
+        "bucket": 0.22,
+        "pole": 0.14,
+        "runner": 0.12,
+        "football": 0.1
+      },
+      "theme": "dusk",
+      "flag_waves": 3,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 10,
+      "chapter": 1,
+      "initial_sun": 50,
+      "zombie_count": 14,
+      "zombie_weights": {
+        "basic": 0.55,
+        "cone": 0.3,
+        "newspaper": 0.15
+      },
+      "theme": "night",
+      "flag_waves": 1,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 2,
+      "is_endless": false
+    },
+    {
+      "id": 11,
+      "chapter": 1,
+      "initial_sun": 50,
+      "zombie_count": 18,
+      "zombie_weights": {
+        "basic": 0.4,
+        "cone": 0.28,
+        "newspaper": 0.16,
+        "screendoor": 0.16
+      },
+      "theme": "night",
+      "flag_waves": 2,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 3,
+      "is_endless": false
+    },
+    {
+      "id": 12,
+      "chapter": 1,
+      "initial_sun": 50,
+      "zombie_count": 20,
+      "zombie_weights": {
+        "basic": 0.34,
+        "cone": 0.24,
+        "newspaper": 0.16,
+        "screendoor": 0.16,
+        "trash": 0.1
+      },
+      "theme": "night",
+      "flag_waves": 2,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 3,
+      "is_endless": false
+    },
+    {
+      "id": 13,
+      "chapter": 1,
+      "initial_sun": 50,
+      "zombie_count": 22,
+      "zombie_weights": {
+        "basic": 0.28,
+        "cone": 0.24,
+        "bucket": 0.14,
+        "screendoor": 0.14,
+        "trash": 0.1,
+        "runner": 0.1
+      },
+      "theme": "night",
+      "flag_waves": 2,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 4,
+      "is_endless": false
+    },
+    {
+      "id": 14,
+      "chapter": 1,
+      "initial_sun": 50,
+      "zombie_count": 24,
+      "zombie_weights": {
+        "basic": 0.24,
+        "cone": 0.22,
+        "bucket": 0.16,
+        "screendoor": 0.14,
+        "football": 0.1,
+        "dancing": 0.14
+      },
+      "theme": "night",
+      "flag_waves": 2,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 4,
+      "is_endless": false
+    },
+    {
+      "id": 15,
+      "chapter": 1,
+      "initial_sun": 50,
+      "zombie_count": 26,
+      "zombie_weights": {
+        "basic": 0.2,
+        "cone": 0.2,
+        "bucket": 0.16,
+        "screendoor": 0.14,
+        "football": 0.12,
+        "dancing": 0.1,
+        "newspaper": 0.08
+      },
+      "theme": "night",
+      "flag_waves": 2,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 5,
+      "is_endless": false
+    },
+    {
+      "id": 16,
+      "chapter": 1,
+      "initial_sun": 50,
+      "zombie_count": 28,
+      "zombie_weights": {
+        "basic": 0.18,
+        "cone": 0.2,
+        "bucket": 0.16,
+        "screendoor": 0.14,
+        "trash": 0.1,
+        "football": 0.12,
+        "dancing": 0.1
+      },
+      "theme": "night",
+      "flag_waves": 3,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 5,
+      "is_endless": false
+    },
+    {
+      "id": 17,
+      "chapter": 1,
+      "initial_sun": 50,
+      "zombie_count": 30,
+      "zombie_weights": {
+        "basic": 0.16,
+        "cone": 0.18,
+        "bucket": 0.16,
+        "screendoor": 0.14,
+        "football": 0.14,
+        "dancing": 0.12,
+        "jackbox": 0.1
+      },
+      "theme": "night",
+      "flag_waves": 3,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 5,
+      "is_endless": false
+    },
+    {
+      "id": 18,
+      "chapter": 1,
+      "initial_sun": 50,
+      "zombie_count": 34,
+      "zombie_weights": {
+        "basic": 0.14,
+        "cone": 0.16,
+        "bucket": 0.18,
+        "screendoor": 0.14,
+        "football": 0.14,
+        "dancing": 0.12,
+        "jackbox": 0.12
+      },
+      "theme": "night",
+      "flag_waves": 3,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 6,
+      "is_endless": false
+    },
+    {
+      "id": 19,
+      "chapter": 1,
+      "initial_sun": 75,
+      "zombie_count": 38,
+      "zombie_weights": {
+        "basic": 0.12,
+        "cone": 0.16,
+        "bucket": 0.18,
+        "screendoor": 0.14,
+        "trash": 0.08,
+        "football": 0.14,
+        "dancing": 0.1,
+        "jackbox": 0.08
+      },
+      "theme": "night",
+      "flag_waves": 3,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 6,
+      "is_endless": false
+    },
+    {
+      "id": 20,
+      "chapter": 2,
+      "initial_sun": 50,
+      "zombie_count": 18,
+      "zombie_weights": {
+        "basic": 0.34,
+        "cone": 0.24,
+        "ducky": 0.3,
+        "cone_ducky": 0.12
+      },
+      "theme": "pool_day",
+      "flag_waves": 1,
+      "is_pool": true,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 21,
+      "chapter": 2,
+      "initial_sun": 50,
+      "zombie_count": 22,
+      "zombie_weights": {
+        "basic": 0.26,
+        "cone": 0.2,
+        "ducky": 0.22,
+        "cone_ducky": 0.16,
+        "snorkel": 0.16
+      },
+      "theme": "pool_day",
+      "flag_waves": 2,
+      "is_pool": true,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 22,
+      "chapter": 2,
+      "initial_sun": 50,
+      "zombie_count": 24,
+      "zombie_weights": {
+        "basic": 0.2,
+        "cone": 0.18,
+        "bucket": 0.12,
+        "ducky": 0.16,
+        "cone_ducky": 0.14,
+        "bucket_ducky": 0.1,
+        "snorkel": 0.1
+      },
+      "theme": "pool_day",
+      "flag_waves": 2,
+      "is_pool": true,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 23,
+      "chapter": 2,
+      "initial_sun": 50,
+      "zombie_count": 26,
+      "zombie_weights": {
+        "basic": 0.16,
+        "cone": 0.18,
+        "bucket": 0.14,
+        "ducky": 0.14,
+        "cone_ducky": 0.12,
+        "snorkel": 0.12,
+        "dolphin": 0.14
+      },
+      "theme": "pool_day",
+      "flag_waves": 2,
+      "is_pool": true,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 24,
+      "chapter": 2,
+      "initial_sun": 50,
+      "zombie_count": 28,
+      "zombie_weights": {
+        "basic": 0.14,
+        "cone": 0.16,
+        "bucket": 0.14,
+        "screendoor": 0.12,
+        "ducky": 0.12,
+        "bucket_ducky": 0.1,
+        "snorkel": 0.1,
+        "dolphin": 0.12
+      },
+      "theme": "pool_day",
+      "flag_waves": 2,
+      "is_pool": true,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 25,
+      "chapter": 2,
+      "initial_sun": 50,
+      "zombie_count": 30,
+      "zombie_weights": {
+        "basic": 0.14,
+        "cone": 0.14,
+        "bucket": 0.14,
+        "zomboni": 0.12,
+        "ducky": 0.12,
+        "cone_ducky": 0.12,
+        "snorkel": 0.1,
+        "dolphin": 0.12
+      },
+      "theme": "pool_day",
+      "flag_waves": 2,
+      "is_pool": true,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 26,
+      "chapter": 2,
+      "initial_sun": 50,
+      "zombie_count": 32,
+      "zombie_weights": {
+        "cone": 0.14,
+        "bucket": 0.14,
+        "zomboni": 0.14,
+        "football": 0.1,
+        "ducky": 0.1,
+        "bucket_ducky": 0.12,
+        "snorkel": 0.12,
+        "dolphin": 0.14
+      },
+      "theme": "pool_day",
+      "flag_waves": 3,
+      "is_pool": true,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 27,
+      "chapter": 2,
+      "initial_sun": 50,
+      "zombie_count": 34,
+      "zombie_weights": {
+        "cone": 0.14,
+        "bucket": 0.14,
+        "zomboni": 0.14,
+        "pole": 0.1,
+        "cone_ducky": 0.12,
+        "bucket_ducky": 0.12,
+        "snorkel": 0.12,
+        "dolphin": 0.12
+      },
+      "theme": "pool_day",
+      "flag_waves": 3,
+      "is_pool": true,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 28,
+      "chapter": 2,
+      "initial_sun": 75,
+      "zombie_count": 36,
+      "zombie_weights": {
+        "cone": 0.12,
+        "bucket": 0.14,
+        "zomboni": 0.14,
+        "football": 0.12,
+        "trash": 0.1,
+        "bucket_ducky": 0.12,
+        "snorkel": 0.12,
+        "dolphin": 0.14
+      },
+      "theme": "pool_day",
+      "flag_waves": 3,
+      "is_pool": true,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 29,
+      "chapter": 2,
+      "initial_sun": 75,
+      "zombie_count": 40,
+      "zombie_weights": {
+        "cone": 0.1,
+        "bucket": 0.14,
+        "zomboni": 0.14,
+        "football": 0.12,
+        "pole": 0.1,
+        "cone_ducky": 0.1,
+        "bucket_ducky": 0.1,
+        "snorkel": 0.1,
+        "dolphin": 0.1
+      },
+      "theme": "pool_day",
+      "flag_waves": 3,
+      "is_pool": true,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 30,
+      "chapter": 3,
+      "initial_sun": 50,
+      "zombie_count": 22,
+      "zombie_weights": {
+        "basic": 0.24,
+        "cone": 0.22,
+        "ducky": 0.2,
+        "cone_ducky": 0.14,
+        "balloon": 0.2
+      },
+      "theme": "pool_night",
+      "flag_waves": 2,
+      "is_pool": true,
+      "has_fog": true,
+      "is_roof": false,
+      "tombstone_count": 2,
+      "is_endless": false
+    },
+    {
+      "id": 31,
+      "chapter": 3,
+      "initial_sun": 50,
+      "zombie_count": 24,
+      "zombie_weights": {
+        "basic": 0.18,
+        "cone": 0.2,
+        "bucket": 0.14,
+        "cone_ducky": 0.14,
+        "snorkel": 0.14,
+        "balloon": 0.2
+      },
+      "theme": "pool_night",
+      "flag_waves": 2,
+      "is_pool": true,
+      "has_fog": true,
+      "is_roof": false,
+      "tombstone_count": 2,
+      "is_endless": false
+    },
+    {
+      "id": 32,
+      "chapter": 3,
+      "initial_sun": 50,
+      "zombie_count": 26,
+      "zombie_weights": {
+        "basic": 0.16,
+        "cone": 0.18,
+        "bucket": 0.14,
+        "screendoor": 0.12,
+        "balloon": 0.18,
+        "snorkel": 0.12,
+        "dolphin": 0.1
+      },
+      "theme": "pool_night",
+      "flag_waves": 2,
+      "is_pool": true,
+      "has_fog": true,
+      "is_roof": false,
+      "tombstone_count": 3,
+      "is_endless": false
+    },
+    {
+      "id": 33,
+      "chapter": 3,
+      "initial_sun": 50,
+      "zombie_count": 28,
+      "zombie_weights": {
+        "cone": 0.14,
+        "bucket": 0.16,
+        "screendoor": 0.12,
+        "digger": 0.16,
+        "balloon": 0.14,
+        "snorkel": 0.14,
+        "bucket_ducky": 0.14
+      },
+      "theme": "pool_night",
+      "flag_waves": 2,
+      "is_pool": true,
+      "has_fog": true,
+      "is_roof": false,
+      "tombstone_count": 3,
+      "is_endless": false
+    },
+    {
+      "id": 34,
+      "chapter": 3,
+      "initial_sun": 50,
+      "zombie_count": 30,
+      "zombie_weights": {
+        "cone": 0.14,
+        "bucket": 0.14,
+        "football": 0.12,
+        "digger": 0.14,
+        "balloon": 0.14,
+        "jackbox": 0.1,
+        "dolphin": 0.12,
+        "snorkel": 0.1
+      },
+      "theme": "pool_night",
+      "flag_waves": 2,
+      "is_pool": true,
+      "has_fog": true,
+      "is_roof": false,
+      "tombstone_count": 3,
+      "is_endless": false
+    },
+    {
+      "id": 35,
+      "chapter": 3,
+      "initial_sun": 50,
+      "zombie_count": 32,
+      "zombie_weights": {
+        "cone": 0.12,
+        "bucket": 0.14,
+        "football": 0.12,
+        "digger": 0.14,
+        "balloon": 0.14,
+        "jackbox": 0.12,
+        "dolphin": 0.12,
+        "bucket_ducky": 0.1
+      },
+      "theme": "pool_night",
+      "flag_waves": 3,
+      "is_pool": true,
+      "has_fog": true,
+      "is_roof": false,
+      "tombstone_count": 3,
+      "is_endless": false
+    },
+    {
+      "id": 36,
+      "chapter": 3,
+      "initial_sun": 50,
+      "zombie_count": 34,
+      "zombie_weights": {
+        "cone": 0.1,
+        "bucket": 0.14,
+        "black_football": 0.1,
+        "digger": 0.14,
+        "balloon": 0.14,
+        "jackbox": 0.12,
+        "dancing": 0.12,
+        "dolphin": 0.14
+      },
+      "theme": "pool_night",
+      "flag_waves": 3,
+      "is_pool": true,
+      "has_fog": true,
+      "is_roof": false,
+      "tombstone_count": 4,
+      "is_endless": false
+    },
+    {
+      "id": 37,
+      "chapter": 3,
+      "initial_sun": 75,
+      "zombie_count": 36,
+      "zombie_weights": {
+        "bucket": 0.14,
+        "black_football": 0.12,
+        "digger": 0.14,
+        "balloon": 0.14,
+        "jackbox": 0.12,
+        "zomboni": 0.1,
+        "snorkel": 0.12,
+        "dolphin": 0.12
+      },
+      "theme": "pool_night",
+      "flag_waves": 3,
+      "is_pool": true,
+      "has_fog": true,
+      "is_roof": false,
+      "tombstone_count": 4,
+      "is_endless": false
+    },
+    {
+      "id": 38,
+      "chapter": 3,
+      "initial_sun": 75,
+      "zombie_count": 38,
+      "zombie_weights": {
+        "bucket": 0.14,
+        "screendoor": 0.1,
+        "black_football": 0.12,
+        "digger": 0.12,
+        "balloon": 0.12,
+        "jackbox": 0.12,
+        "zomboni": 0.12,
+        "bucket_ducky": 0.08,
+        "dolphin": 0.08
+      },
+      "theme": "pool_night",
+      "flag_waves": 3,
+      "is_pool": true,
+      "has_fog": true,
+      "is_roof": false,
+      "tombstone_count": 4,
+      "is_endless": false
+    },
+    {
+      "id": 39,
+      "chapter": 3,
+      "initial_sun": 75,
+      "zombie_count": 42,
+      "zombie_weights": {
+        "bucket": 0.12,
+        "football": 0.1,
+        "black_football": 0.1,
+        "digger": 0.12,
+        "balloon": 0.12,
+        "jackbox": 0.12,
+        "dancing": 0.1,
+        "zomboni": 0.1,
+        "dolphin": 0.12
+      },
+      "theme": "pool_night",
+      "flag_waves": 3,
+      "is_pool": true,
+      "has_fog": true,
+      "is_roof": false,
+      "tombstone_count": 4,
+      "is_endless": false
+    },
+    {
+      "id": 40,
+      "chapter": 4,
+      "initial_sun": 75,
+      "zombie_count": 24,
+      "zombie_weights": {
+        "basic": 0.3,
+        "cone": 0.3,
+        "bucket": 0.2,
+        "trash": 0.2
+      },
+      "theme": "roof",
+      "flag_waves": 2,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": true,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 41,
+      "chapter": 4,
+      "initial_sun": 75,
+      "zombie_count": 26,
+      "zombie_weights": {
+        "basic": 0.2,
+        "cone": 0.24,
+        "bucket": 0.2,
+        "screendoor": 0.18,
+        "pole": 0.18
+      },
+      "theme": "roof",
+      "flag_waves": 2,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": true,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 42,
+      "chapter": 4,
+      "initial_sun": 75,
+      "zombie_count": 28,
+      "zombie_weights": {
+        "cone": 0.2,
+        "bucket": 0.2,
+        "screendoor": 0.16,
+        "football": 0.16,
+        "runner": 0.14,
+        "jalapeno_zombie": 0.14
+      },
+      "theme": "roof",
+      "flag_waves": 2,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": true,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 43,
+      "chapter": 4,
+      "initial_sun": 75,
+      "zombie_count": 30,
+      "zombie_weights": {
+        "cone": 0.16,
+        "bucket": 0.18,
+        "screendoor": 0.14,
+        "football": 0.16,
+        "jalapeno_zombie": 0.14,
+        "balloon": 0.12,
+        "dancing": 0.1
+      },
+      "theme": "roof",
+      "flag_waves": 2,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": true,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 44,
+      "chapter": 4,
+      "initial_sun": 75,
+      "zombie_count": 34,
+      "zombie_weights": {
+        "bucket": 0.16,
+        "football": 0.14,
+        "black_football": 0.12,
+        "jalapeno_zombie": 0.14,
+        "jackbox": 0.12,
+        "balloon": 0.12,
+        "gargantuar": 0.1,
+        "zomboni": 0.1
+      },
+      "theme": "roof",
+      "flag_waves": 3,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": true,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 45,
+      "chapter": 4,
+      "initial_sun": 75,
+      "zombie_count": 36,
+      "zombie_weights": {
+        "bucket": 0.14,
+        "football": 0.14,
+        "black_football": 0.12,
+        "jalapeno_zombie": 0.12,
+        "jackbox": 0.12,
+        "digger": 0.12,
+        "gargantuar": 0.12,
+        "zomboni": 0.12
+      },
+      "theme": "roof",
+      "flag_waves": 3,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": true,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 46,
+      "chapter": 4,
+      "initial_sun": 100,
+      "zombie_count": 38,
+      "zombie_weights": {
+        "bucket": 0.12,
+        "screendoor": 0.1,
+        "black_football": 0.14,
+        "jalapeno_zombie": 0.14,
+        "jackbox": 0.12,
+        "digger": 0.12,
+        "balloon": 0.12,
+        "gargantuar": 0.14
+      },
+      "theme": "roof_dusk",
+      "flag_waves": 3,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": true,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 47,
+      "chapter": 4,
+      "initial_sun": 100,
+      "zombie_count": 42,
+      "zombie_weights": {
+        "bucket": 0.1,
+        "football": 0.12,
+        "black_football": 0.14,
+        "jalapeno_zombie": 0.14,
+        "jackbox": 0.12,
+        "digger": 0.12,
+        "dancing": 0.1,
+        "gargantuar": 0.16
+      },
+      "theme": "roof_dusk",
+      "flag_waves": 3,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": true,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 48,
+      "chapter": 4,
+      "initial_sun": 100,
+      "zombie_count": 46,
+      "zombie_weights": {
+        "bucket": 0.1,
+        "screendoor": 0.1,
+        "black_football": 0.16,
+        "jalapeno_zombie": 0.14,
+        "jackbox": 0.12,
+        "digger": 0.1,
+        "balloon": 0.12,
+        "gargantuar": 0.16
+      },
+      "theme": "roof_dusk",
+      "flag_waves": 3,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": true,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 49,
+      "chapter": 4,
+      "initial_sun": 125,
+      "zombie_count": 52,
+      "zombie_weights": {
+        "flag": 0.04,
+        "bucket": 0.1,
+        "screendoor": 0.08,
+        "football": 0.1,
+        "black_football": 0.14,
+        "jalapeno_zombie": 0.12,
+        "jackbox": 0.1,
+        "digger": 0.1,
+        "dancing": 0.08,
+        "zomboni": 0.06,
+        "gargantuar": 0.08
+      },
+      "theme": "roof_dusk",
+      "flag_waves": 3,
+      "is_pool": false,
+      "has_fog": false,
+      "is_roof": true,
+      "tombstone_count": 0,
+      "is_endless": false
+    },
+    {
+      "id": 50,
+      "chapter": 5,
+      "initial_sun": 150,
+      "zombie_count": 26,
+      "zombie_weights": {
+        "basic": 0.1,
+        "cone": 0.1,
+        "bucket": 0.12,
+        "runner": 0.06,
+        "pole": 0.06,
+        "newspaper": 0.06,
+        "screendoor": 0.06,
+        "trash": 0.06,
+        "football": 0.06,
+        "black_football": 0.04,
+        "ducky": 0.06,
+        "cone_ducky": 0.06,
+        "bucket_ducky": 0.04,
+        "snorkel": 0.04,
+        "dolphin": 0.04,
+        "balloon": 0.04
+      },
+      "theme": "pool_day",
+      "flag_waves": 2,
+      "is_pool": true,
+      "has_fog": false,
+      "is_roof": false,
+      "tombstone_count": 0,
+      "is_endless": true
+    }
+  ],
+  "rewards": {
+    "0": {
+      "plants": [
+        "wallnut"
+      ],
+      "artifact": null
+    },
+    "1": {
+      "plants": [
+        "potatomine"
+      ],
+      "artifact": null
+    },
+    "2": {
+      "plants": [
+        "snowpea"
+      ],
+      "artifact": null
+    },
+    "3": {
+      "plants": [
+        "cherrybomb"
+      ],
+      "artifact": null
+    },
+    "4": {
+      "plants": [
+        "repeater"
+      ],
+      "artifact": "golden_shovel"
+    },
+    "5": {
+      "plants": [
+        "squash"
+      ],
+      "artifact": null
+    },
+    "6": {
+      "plants": [
+        "chomper"
+      ],
+      "artifact": null
+    },
+    "7": {
+      "plants": [
+        "threepeater"
+      ],
+      "artifact": null
+    },
+    "8": {
+      "plants": [
+        "splitpea"
+      ],
+      "artifact": null
+    },
+    "9": {
+      "plants": [
+        "puffshroom",
+        "sunshroom"
+      ],
+      "artifact": "sun_vault"
+    },
+    "10": {
+      "plants": [
+        "gravebuster"
+      ],
+      "artifact": null
+    },
+    "11": {
+      "plants": [
+        "fumeshroom"
+      ],
+      "artifact": null
+    },
+    "12": {
+      "plants": [
+        "scaredyshroom"
+      ],
+      "artifact": null
+    },
+    "13": {
+      "plants": [
+        "hypnoshroom",
+        "snowrepeater"
+      ],
+      "artifact": null
+    },
+    "14": {
+      "plants": [
+        "iceshroom"
+      ],
+      "artifact": null
+    },
+    "15": {
+      "plants": [
+        "doomshroom"
+      ],
+      "artifact": null
+    },
+    "16": {
+      "plants": [
+        "magicshroom"
+      ],
+      "artifact": null
+    },
+    "17": {
+      "plants": [
+        "icyfume"
+      ],
+      "artifact": null
+    },
+    "18": {
+      "plants": [
+        "jalapeno"
+      ],
+      "artifact": null
+    },
+    "19": {
+      "plants": [
+        "lilypad"
+      ],
+      "artifact": "auto_sun_magnet"
+    },
+    "20": {
+      "plants": [
+        "tanglekelp"
+      ],
+      "artifact": null
+    },
+    "21": {
+      "plants": [
+        "spikeweed"
+      ],
+      "artifact": null
+    },
+    "22": {
+      "plants": [
+        "torchwood",
+        "bigchomper"
+      ],
+      "artifact": null
+    },
+    "23": {
+      "plants": [
+        "tallnut"
+      ],
+      "artifact": null
+    },
+    "24": {
+      "plants": [
+        "cabbagepult"
+      ],
+      "artifact": "golden_mower"
+    },
+    "25": {
+      "plants": [
+        "kernelpult"
+      ],
+      "artifact": null
+    },
+    "26": {
+      "plants": [
+        "garlic"
+      ],
+      "artifact": null
+    },
+    "27": {
+      "plants": [
+        "twinsunflower"
+      ],
+      "artifact": null
+    },
+    "28": {
+      "plants": [
+        "gloomshroom"
+      ],
+      "artifact": null
+    },
+    "29": {
+      "plants": [
+        "seashroom"
+      ],
+      "artifact": "belt_9"
+    },
+    "30": {
+      "plants": [
+        "plantern"
+      ],
+      "artifact": null
+    },
+    "31": {
+      "plants": [
+        "cactus"
+      ],
+      "artifact": null
+    },
+    "32": {
+      "plants": [
+        "blover"
+      ],
+      "artifact": null
+    },
+    "33": {
+      "plants": [
+        "magnetshroom",
+        "tenmannut"
+      ],
+      "artifact": null
+    },
+    "34": {
+      "plants": [
+        "pumpkin"
+      ],
+      "artifact": null
+    },
+    "35": {
+      "plants": [
+        "starfruit"
+      ],
+      "artifact": null
+    },
+    "36": {
+      "plants": [
+        "cattail"
+      ],
+      "artifact": null
+    },
+    "37": {
+      "plants": [
+        "spikerock"
+      ],
+      "artifact": null
+    },
+    "38": {
+      "plants": [
+        "gatlingpea"
+      ],
+      "artifact": null
+    },
+    "39": {
+      "plants": [
+        "flowerpot"
+      ],
+      "artifact": null
+    },
+    "40": {
+      "plants": [
+        "melonpult"
+      ],
+      "artifact": null
+    },
+    "41": {
+      "plants": [
+        "lotusroot"
+      ],
+      "artifact": null
+    },
+    "42": {
+      "plants": [
+        "wintermelon"
+      ],
+      "artifact": null
+    },
+    "43": {
+      "plants": [],
+      "artifact": null
+    },
+    "44": {
+      "plants": [
+        "agave"
+      ],
+      "artifact": "master_belt"
+    },
+    "45": {
+      "plants": [],
+      "artifact": null
+    },
+    "46": {
+      "plants": [
+        "laserbean"
+      ],
+      "artifact": null
+    },
+    "47": {
+      "plants": [],
+      "artifact": null
+    },
+    "48": {
+      "plants": [
+        "cobcannon"
+      ],
+      "artifact": null
+    },
+    "49": {
+      "plants": [],
+      "artifact": null
+    },
+    "50": {
+      "plants": [],
+      "artifact": null
+    }
+  },
+  "chapters": [
+    {
+      "id": "day",
+      "range": [
+        0,
+        9
+      ],
+      "theme": "day"
+    },
+    {
+      "id": "night",
+      "range": [
+        10,
+        19
+      ],
+      "theme": "night"
+    },
+    {
+      "id": "pool",
+      "range": [
+        20,
+        29
+      ],
+      "theme": "pool_day"
+    },
+    {
+      "id": "fog",
+      "range": [
+        30,
+        39
+      ],
+      "theme": "pool_night"
+    },
+    {
+      "id": "roof",
+      "range": [
+        40,
+        49
+      ],
+      "theme": "roof"
+    },
+    {
+      "id": "endless",
+      "range": [
+        50,
+        50
+      ],
+      "theme": "endless"
+    }
+  ]
+}

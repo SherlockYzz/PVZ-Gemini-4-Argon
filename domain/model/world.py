@@ -21,6 +21,9 @@ class World:
     layout: FieldLayout = LAND_LAYOUT
     plants: dict[tuple[int, int], Plant] = field(default_factory=dict)
     carriers: dict[tuple[int, int], Plant] = field(default_factory=dict)
+    protectors: dict[tuple[int, int], Plant] = field(default_factory=dict)
+    tombstones: set[tuple[int, int]] = field(default_factory=set)
+    ice_trails: dict[tuple[int, int], float] = field(default_factory=dict)
     zombies: list[Zombie] = field(default_factory=list)
     projectiles: list[Projectile] = field(default_factory=list)
     suns: list[Sun] = field(default_factory=list)
@@ -30,9 +33,13 @@ class World:
     shake: ScreenShake = field(default_factory=ScreenShake)
     wave_state: WaveState = field(default_factory=lambda: WaveState(level_id=0, total_zombies=10))
 
-    sun: int = 150
+    sun: int = 50
     natural_sun_timer: float = 6.0
     game_time: float = 0.0
+    has_fog: bool = False
+    fog_clear_timer: float = 0.0
+    banner_text: str = ""
+    banner_timer: float = 0.0
     is_game_over: bool = False
     is_victory: bool = False
 
@@ -68,10 +75,18 @@ class World:
     def get_carrier_at(self, col: int, row: int) -> Optional[Plant]:
         return self.carriers.get((col, row))
 
+    def get_protector_at(self, col: int, row: int) -> Optional[Plant]:
+        return self.protectors.get((col, row))
+
+    def has_tombstone_at(self, col: int, row: int) -> bool:
+        return (col, row) in self.tombstones
+
     def remove_dead_entities(self) -> None:
-        """Prunes dead plants, zombies, expired projectiles, and collected suns."""
+        """Prunes dead plants, protectors, zombies, expired projectiles, ice trails, and collected suns."""
         self.plants = {k: p for k, p in self.plants.items() if p.is_alive}
         self.carriers = {k: c for k, c in self.carriers.items() if c.is_alive}
+        self.protectors = {k: pr for k, pr in self.protectors.items() if pr.is_alive}
+        self.ice_trails = {k: rem for k, rem in self.ice_trails.items() if rem > 0}
         self.zombies = [z for z in self.zombies if z.is_alive]
         self.projectiles = [p for p in self.projectiles if p.alive]
         self.suns = [s for s in self.suns if s.age < s.lifetime and s.state != "collected"]

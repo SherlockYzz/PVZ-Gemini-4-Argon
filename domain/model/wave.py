@@ -19,6 +19,9 @@ class WaveState:
     is_wave_active: bool = False
     huge_wave_warning: bool = False
     warning_timer: float = 0.0
+    flag_ratios: list[float] = field(default_factory=list)
+    triggered_flags: set[int] = field(default_factory=set)
+    final_wave_triggered: bool = False
 
     @property
     def is_all_spawned(self) -> bool:

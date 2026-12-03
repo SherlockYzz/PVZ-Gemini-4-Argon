@@ -36,7 +36,10 @@ class TestInteractiveClicks(unittest.TestCase):
             auto_sun_enabled=True,
         )
         audio = PygameAudioAdapter()
-        storage = JsonSaveAdapter()
+        import tempfile
+        tmp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp_dir.cleanup)
+        storage = JsonSaveAdapter(file_path=Path(tmp_dir.name) / "test_save.json")
         controller = GameController(session, audio, storage)
 
         # 1. Start battle
@@ -73,8 +76,8 @@ class TestInteractiveClicks(unittest.TestCase):
             controller.handle_event(InputEvent(kind="click", x=x, y=y))
             controller.handle_event(InputEvent(kind="right_click", x=x, y=y))
 
-        # 4. Simulate other key presses and skip button clicks
-        for k in ["slot_0", "slot_1", "shovel", "auto_sun", "escape", "skip_next", "skip_prev", "toggle_warp"]:
+        # 4. Simulate battle hotkeys, warp toggle, and HUD skip button clicks
+        for k in ["slot_0", "slot_1", "shovel", "auto_sun", "escape", "toggle_warp"]:
             controller.handle_event(InputEvent(kind="key", key_name=k))
 
         # Close warp if opened
@@ -96,6 +99,12 @@ class TestInteractiveClicks(unittest.TestCase):
                 controller.handle_event(InputEvent(kind="click", x=300 + (i % 200), y=250 + (i % 150)))
 
         self.assertTrue(controller.world.game_time > 0)
+
+        # Verify skip_next / skip_prev also cleanly transition to seed_select without crashing
+        controller.handle_event(InputEvent(kind="key", key_name="skip_next"))
+        self.assertEqual(controller.mode, "seed_select")
+        controller.handle_event(InputEvent(kind="key", key_name="skip_prev"))
+        self.assertEqual(controller.mode, "seed_select")
         print("Interactive clicks stress test completed with 0 errors!")
 
 

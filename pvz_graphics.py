@@ -1,21 +1,19 @@
 # -*- coding: utf-8 -*-
-"""PVZ 原版高清素材管理与极致性能平滑渲染引擎
-包含植物、僵尸、卡牌、阳光、子弹与推车的正版纹理加载、动画帧流转、冰冻色调滤镜与受击反馈。
-通过双层缓存与预缩放机制彻底杜绝主线程掉帧与内存泄漏。
+"""PVZ 原版高清素材管理与极致性能平滑渲染引擎。
+包含全部 52 种植物、25 种僵尸、52 张卡牌、阳光、子弹、墓碑、冰道与推车的正版纹理加载、
+动画帧流转、冰冻色调滤镜与脚底精准锚定。
 """
 
 from __future__ import annotations
 
 import math
-import os
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import pygame
 
 ASSETS_DIR = Path(__file__).parent / "assets"
 
-# 贴图原始帧与结构缓存
 _PLANT_FRAMES: Dict[str, Dict[str, List[pygame.Surface]]] = {}
 _ZOMBIE_FRAMES: Dict[str, Dict[str, List[pygame.Surface]]] = {}
 _CARD_SURFACES: Dict[str, pygame.Surface] = {}
@@ -23,7 +21,6 @@ _ITEM_SURFACES: Dict[str, pygame.Surface] = {}
 _MAP_SURFACES: Dict[str, pygame.Surface] = {}
 _SUN_FRAMES: List[pygame.Surface] = []
 
-# 运行时几何尺寸与特效缓存 (彻底消除每帧分配与双线性插值 CPU 瓶颈)
 _SCALED_CACHE: Dict[Tuple[int, int, int], pygame.Surface] = {}
 _FROZEN_CACHE: Dict[int, pygame.Surface] = {}
 _ALPHA_CACHE: Dict[Tuple[int, int], pygame.Surface] = {}
@@ -44,11 +41,21 @@ def _load_png(path: Path) -> Optional[pygame.Surface]:
 
 
 def init_graphics() -> None:
-    """预加载核心贴图，预先建立索引"""
+    """预加载全部核心贴图并按动作类型建立有序索引。"""
     if not ASSETS_DIR.exists():
         return
 
-    # 1. 卡牌 (10种植物原版卡牌)
+    _PLANT_FRAMES.clear()
+    _ZOMBIE_FRAMES.clear()
+    _CARD_SURFACES.clear()
+    _ITEM_SURFACES.clear()
+    _MAP_SURFACES.clear()
+    _SCALED_CACHE.clear()
+    _FROZEN_CACHE.clear()
+    _ALPHA_CACHE.clear()
+    _SUN_SCALED_CACHE.clear()
+
+    # 1. 卡牌
     cards_dir = ASSETS_DIR / "cards"
     if cards_dir.exists():
         for card_file in cards_dir.glob("card_*.png"):
@@ -57,7 +64,7 @@ def init_graphics() -> None:
             if surf:
                 _CARD_SURFACES[plant_name] = surf
 
-    # 2. 物品 (推车、铲子、子弹)
+    # 2. 物品与子弹
     items_dir = ASSETS_DIR / "items"
     if items_dir.exists():
         for item_file in items_dir.glob("*.png"):
@@ -65,7 +72,6 @@ def init_graphics() -> None:
             if surf:
                 _ITEM_SURFACES[item_file.stem] = surf
 
-        # 阳光帧 (sun_0 .. sun_21)
         sun_dir = items_dir / "sun"
         if sun_dir.exists():
             frames = []
@@ -121,7 +127,6 @@ def init_graphics() -> None:
 
 
 def _get_scaled(surf: pygame.Surface, target_w: int, target_h: int) -> pygame.Surface:
-    """带高速内存缓存的平滑缩放，同一尺寸绝不重复插值"""
     key = (id(surf), target_w, target_h)
     cached = _SCALED_CACHE.get(key)
     if cached is None:
@@ -136,7 +141,6 @@ def _get_scaled(surf: pygame.Surface, target_w: int, target_h: int) -> pygame.Su
 
 
 def _get_frozen(surf: pygame.Surface) -> pygame.Surface:
-    """带缓存的冰冻冷蓝滤镜"""
     key = id(surf)
     cached = _FROZEN_CACHE.get(key)
     if cached is None:
@@ -149,7 +153,6 @@ def _get_frozen(surf: pygame.Surface) -> pygame.Surface:
 
 
 def _get_alpha_surf(surf: pygame.Surface, alpha: int) -> pygame.Surface:
-    """带缓存的透明衰减"""
     if alpha >= 255:
         return surf
     key = (id(surf), alpha)
@@ -201,23 +204,39 @@ def get_mower_surface(target_size: Tuple[int, int] = (64, 52), is_pool: bool = F
     return None
 
 
+def get_item_surface(name: str, target_size: Optional[Tuple[int, int]] = None) -> Optional[pygame.Surface]:
+    """按名称获取场景道具或障碍贴图（如 tombstone 墓碑、ice_trail 冰道）。"""
+    surf = _ITEM_SURFACES.get(name)
+    if surf is None:
+        return None
+    if target_size and surf.get_size() != target_size:
+        return _get_scaled(surf, target_size[0], target_size[1])
+    return surf
+
+
 def get_bullet_surface(freeze: bool = False, size: int = 24, bullet_type: str = "pea") -> Optional[pygame.Surface]:
     type_map = {
+        "star": ("star", int(size * 1.15), int(size * 1.15)),
         "mushroom": ("bullet_mushroom", size, size),
         "shroom": ("bullet_mushroom", size, size),
-        "fume": ("bullet_mushroom", int(size * 1.3), int(size * 1.3)),
+        "fume": ("fume_bullet", int(size * 1.6), int(size * 1.2)),
+        "icy_fume": ("icy_fume_bullet", int(size * 1.7), int(size * 1.25)),
+        "gloom": ("gloom_bullet", int(size * 1.6), int(size * 1.2)),
         "fire_pea": ("fire_pea", int(size * 1.35), int(size * 1.35)),
         "firepea": ("fire_pea", int(size * 1.35), int(size * 1.35)),
-        "cabbage": ("cabbage", int(size * 1.25), int(size * 1.25)),
-        "kernel": ("kernel", int(size * 0.95), int(size * 1.15)),
-        "butter": ("butter", int(size * 1.4), int(size * 1.0)),
-        "melon": ("melon", int(size * 1.5), int(size * 1.3)),
-        "winter_melon": ("winter_melon", int(size * 1.5), int(size * 1.3)),
-        "wintermelon": ("winter_melon", int(size * 1.5), int(size * 1.3)),
+        "cabbage": ("cabbage", int(size * 1.25), int(size * 1.2)),
+        "kernel": ("kernel", int(size * 0.95), int(size * 1.05)),
+        "butter": ("butter", int(size * 1.3), int(size * 1.1)),
+        "melon": ("melon", int(size * 1.4), int(size * 1.15)),
+        "winter_melon": ("winter_melon", int(size * 1.4), int(size * 1.2)),
+        "wintermelon": ("winter_melon", int(size * 1.4), int(size * 1.2)),
         "spike": ("cattail_spike", int(size * 1.3), int(size * 0.8)),
-        "cob_missile": ("kernel", int(size * 2.2), int(size * 1.6)),
-        "cob": ("kernel", int(size * 2.2), int(size * 1.6)),
         "cattail_spike": ("cattail_spike", int(size * 1.3), int(size * 0.8)),
+        "cactus_spike": ("cactus_spike", int(size * 1.35), int(size * 0.75)),
+        "cactus_air": ("cactus_spike", int(size * 1.35), int(size * 0.75)),
+        "cob_missile": ("cob_missile", int(size * 2.5), int(size * 1.25)),
+        "cob": ("cob_missile", int(size * 2.5), int(size * 1.25)),
+        "lotus_missile": ("lotus_missile", int(size * 1.9), int(size * 1.0)),
         "magic_card": ("magic_card", int(size * 0.9), int(size * 1.25)),
         "card": ("magic_card", int(size * 0.9), int(size * 1.25)),
         "pea_ice": ("pea_ice", size, size),
@@ -250,6 +269,64 @@ def get_map_surface(theme: str, target_size: Tuple[int, int] = (1200, 760)) -> O
     return None
 
 
+# 全部 48 种植物的高度与脚底偏移配置 (target_h, foot_dy)
+# 所有贴图均已按 union_bbox 紧致裁切且脚底贴底边，因此 foot_dy 控制脚底在格子中心下的落点
+_PLANT_METRICS: Dict[str, Tuple[int, float]] = {
+    "sunflower": (84, 34.0),
+    "peashooter": (82, 34.0),
+    "wallnut": (84, 35.0),
+    "snowpea": (82, 34.0),
+    "potatomine": (54, 34.0),
+    "repeater": (84, 34.0),
+    "threepeater": (90, 35.0),
+    "squash": (74, 34.0),
+    "cherrybomb": (84, 34.0),
+    "chomper": (98, 36.0),
+    "puffshroom": (56, 34.0),
+    "sunshroom": (66, 34.0),
+    "fumeshroom": (84, 34.0),
+    "scaredyshroom": (76, 34.0),
+    "spikeweed": (40, 36.0),
+    "hypnoshroom": (78, 34.0),
+    "iceshroom": (76, 34.0),
+    "doomshroom": (88, 35.0),
+    "jalapeno": (86, 35.0),
+    "lilypad": (56, 30.0),
+    "tanglekelp": (68, 28.0),
+    "blover": (82, 34.0),
+    "cabbagepult": (86, 34.0),
+    "kernelpult": (84, 34.0),
+    "melonpult": (92, 35.0),
+    "wintermelon": (96, 35.0),
+    "torchwood": (88, 35.0),
+    "tallnut": (116, 36.0),
+    "garlic": (70, 34.0),
+    "starfruit": (76, 32.0),
+    "twinsunflower": (88, 35.0),
+    "gatlingpea": (88, 34.0),
+    "cattail": (82, 30.0),
+    "spikerock": (48, 36.0),
+    "gloomshroom": (86, 34.0),
+    "splitpea": (82, 34.0),
+    "cobcannon": (98, 35.0),
+    "magicshroom": (82, 34.0),
+    "agave": (90, 35.0),
+    "laserbean": (84, 34.0),
+    "pumpkin": (68, 36.0),
+    "cactus": (90, 35.0),
+    "plantern": (90, 35.0),
+    "magnetshroom": (84, 34.0),
+    "gravebuster": (86, 36.0),
+    "flowerpot": (56, 36.0),
+    "seashroom": (56, 30.0),
+    "icyfume": (86, 34.0),
+    "snowrepeater": (86, 34.0),
+    "bigchomper": (106, 36.0),
+    "tenmannut": (118, 36.0),
+    "lotusroot": (84, 34.0),
+}
+
+
 def render_plant_sprite(
     surface: pygame.Surface,
     plant_type: str,
@@ -258,59 +335,79 @@ def render_plant_sprite(
     time_value: float,
     hp_ratio: float = 1.0,
     age: float = 10.0,
-    plant: any = None,
+    plant: Any = None,
+    alpha: int = 255,
+    action_override: Optional[str] = None,
 ) -> bool:
-    """使用原版贴图与动作序列帧渲染植物。返回 True 表示成功绘制。"""
+    """使用原版纯净透明序列帧渲染植物，脚底与阴影精确贴齐格子中心。"""
     actions = _PLANT_FRAMES.get(plant_type)
-    if not actions:
-        if plant_type == 'tallnut':
-            actions = _PLANT_FRAMES.get('wallnut')
-        elif plant_type == 'gatlingpea':
-            actions = _PLANT_FRAMES.get('repeater')
     if not actions:
         return False
 
     action_key = "idle"
-    fps = 9.0
+    fps = 10.0
+    p_state = getattr(plant, "state", "idle") if plant else "idle"
+    jump_lift = 0.0
+    size_mult = 1.0
 
-    if plant_type in ("wallnut", "tallnut"):
+    if action_override and action_override in actions:
+        action_key = action_override
+    elif plant_type in ("wallnut", "tallnut", "pumpkin"):
         if hp_ratio <= 0.33 and "cracked2" in actions:
             action_key = "cracked2"
         elif hp_ratio <= 0.66 and "cracked1" in actions:
             action_key = "cracked1"
+    elif plant_type == "cactus":
+        if p_state == "tall" and "tall" in actions:
+            action_key = "tall"
+            size_mult = 1.28
+        elif plant and getattr(plant, "attack_anim_timer", 0.0) > 0 and "attack" in actions:
+            action_key = "attack"
+            fps = 14.0
     elif plant_type == "potatomine":
-        if age < 6.0 and "init" in actions:
+        if p_state == "priming" and "init" in actions:
             action_key = "init"
+            size_mult = 0.68
         elif "armed" in actions:
             action_key = "armed"
             fps = 12.0
-    elif plant_type == "chomper":
-        swallow = plant.swallow_timer if plant else 0.0
-        if swallow > 0 and "digest" in actions:
+    elif plant_type in ("chomper", "bigchomper"):
+        if p_state == "chewing" and "digest" in actions:
             action_key = "digest"
-            fps = 6.0
-        elif plant and getattr(plant, "eating", False) and "attack" in actions:
-            action_key = "attack"
-            fps = 10.0
-    elif plant_type == "squash":
-        if plant and getattr(plant, "squash_state", "") == "jump" and "attack" in actions:
+            fps = 8.0
+        elif p_state == "attack" and "attack" in actions:
             action_key = "attack"
             fps = 14.0
-        elif plant and getattr(plant, "target_zombie", None) and "aim" in actions:
-            action_key = "aim"
+    elif plant_type == "squash":
+        if p_state == "squash_jump":
+            if "attack" in actions:
+                action_key = "attack"
+                fps = 14.0
+                size_mult = 1.25
+            rem = getattr(plant, "state_timer", 0.0)
+            prog = min(1.0, max(0.0, 1.0 - rem / 0.45))
+            jump_lift = math.sin(prog * math.pi) * 68.0
+    elif plant_type == "sunshroom":
+        if age < 30.0:
+            if "small" in actions:
+                action_key = "small"
+            size_mult = 0.78
+    elif plant_type == "scaredyshroom":
+        if p_state == "cry" and "cry" in actions:
+            action_key = "cry"
+    elif plant_type == "blover":
+        if p_state == "blow" and "blow" in actions:
+            action_key = "blow"
+            fps = 15.0
     elif plant_type == "garlic":
         if hp_ratio <= 0.65 and "bite" in actions:
             action_key = "bite"
-    elif plant_type == "cattail":
-        if plant and getattr(plant, "attacking", False) and "attack" in actions:
-            action_key = "attack"
-            fps = 12.0
-    elif plant_type == "fumeshroom":
-        if plant and getattr(plant, "shooting", 0) > 0 and "attack" in actions:
-            action_key = "attack"
-            fps = 10.0
-    elif plant_type == "laserbean":
-        if plant and getattr(plant, "shooting", 0) > 0 and "attack" in actions:
+    elif plant_type == "doomshroom":
+        if plant and getattr(plant, "state_timer", 0.0) > 0.3 and "explode" in actions:
+            action_key = "explode"
+            fps = 16.0
+    elif plant_type in ("cattail", "fumeshroom", "icyfume", "gloomshroom", "laserbean"):
+        if plant and getattr(plant, "attack_anim_timer", 0.0) > 0 and "attack" in actions:
             action_key = "attack"
             fps = 14.0
 
@@ -321,165 +418,174 @@ def render_plant_sprite(
     idx = int(time_value * fps) % len(frames)
     frame = frames[idx]
 
-    # 原版尺寸映射与微缩放适配
     base_w, base_h = frame.get_size()
-    target_h = int(88 * scale)
-    target_w = None
-    y_offset = 2 * scale
-    if plant_type == "spikeweed":
-        target_h = int(46 * scale)
-        y_offset = 22 * scale
+    base_h_target, foot_dy = _PLANT_METRICS.get(plant_type, (84, 34.0))
+    target_h = max(12, int(base_h_target * scale * size_mult))
+    target_w = max(12, int(base_w * (target_h / max(1, base_h))))
+    # 针对过宽植物（如玉米加农炮、睡莲）限制最大宽度防止过度跨格
+    if plant_type == "cobcannon":
+        target_w = min(target_w, int(136 * scale))
     elif plant_type == "lilypad":
-        target_h = int(72 * scale)
-        target_w = int(112 * scale)
-        y_offset = 22 * scale
-    elif plant_type == "puffshroom":
-        target_h = int(58 * scale)
-        y_offset = 12 * scale
-    elif plant_type == "sunshroom":
-        target_h = int(62 * scale)
-        y_offset = 10 * scale
-    elif plant_type == "iceshroom":
-        target_h = int(68 * scale)
-        y_offset = 8 * scale
-    elif plant_type == "garlic":
-        target_h = int(68 * scale)
-        y_offset = 12 * scale
-    elif plant_type == "cattail":
-        target_h = int(84 * scale)
-        y_offset = 4 * scale
-    elif plant_type == "tallnut":
-        target_h = int(126 * scale)
-        y_offset = -18 * scale
-    elif plant_type == "gatlingpea":
-        target_h = int(90 * scale)
-        y_offset = 0 * scale
-    elif plant_type == "torchwood":
-        target_h = int(92 * scale)
-        y_offset = -2 * scale
-    elif plant_type == "squash":
-        target_h = int(92 * scale)
-        y_offset = 4 * scale
-    elif plant_type in ("cabbagepult", "kernelpult"):
-        target_h = int(88 * scale)
-        y_offset = 4 * scale
-    elif plant_type in ("melonpult", "wintermelon"):
-        target_h = int(98 * scale)
-        y_offset = -2 * scale
-    elif plant_type == "threepeater":
-        target_h = int(96 * scale)
-    elif plant_type == "fumeshroom":
-        target_h = int(82 * scale)
-        y_offset = 4 * scale
-    elif plant_type == "hypnoshroom":
-        target_h = int(76 * scale)
-        y_offset = 6 * scale
-    elif plant_type == "laserbean":
-        target_h = int(84 * scale)
-        y_offset = 2 * scale
-    elif plant_type == "magicshroom":
-        target_h = int(82 * scale)
-        y_offset = 4 * scale
-    elif plant_type == "agave":
-        target_h = int(90 * scale)
-        y_offset = 0 * scale
-    elif plant_type == "cobcannon":
-        target_h = int(105 * scale)
-        target_w = int(160 * scale)
-        y_offset = -6 * scale
-    elif plant_type == "doomshroom":
-        target_h = int(86 * scale)
-        y_offset = 4 * scale
-    elif plant_type == "twinsunflower":
-        target_h = int(88 * scale)
-        target_w = int(114 * scale)
-        y_offset = 0 * scale
-    elif plant_type == "starfruit":
-        target_h = int(82 * scale)
-        y_offset = 2 * scale
-    elif plant_type == "splitpea":
-        target_h = int(88 * scale)
-        y_offset = 2 * scale
-    elif plant_type == "spikerock":
-        target_h = int(54 * scale)
-        y_offset = 18 * scale
-    if target_w is None:
-        ratio = target_h / max(1, base_h)
-        target_w = int(base_w * ratio)
+        target_w = max(target_w, int(92 * scale))
+        target_h = int(52 * scale)
 
-    # 查缓存，0 次每帧重复生成
     scaled_frame = _get_scaled(frame, target_w, target_h)
+    if alpha < 255:
+        scaled_frame = _get_alpha_surf(scaled_frame, alpha)
 
-    # 绘制真实原版软阴影
     cx, cy = center
-    shadow_w = int(target_w * 0.70)
-    shadow_h = int(14 * scale)
-    shadow = pygame.Surface((shadow_w, shadow_h), pygame.SRCALPHA)
-    pygame.draw.ellipse(shadow, (20, 38, 24, 85), shadow.get_rect())
-    surface.blit(shadow, (cx - shadow_w // 2, cy + target_h // 2 - 10 * scale + (12 * scale if plant_type == "spikeweed" else 0)))
+    foot_y = cy + foot_dy * scale
 
-    # 贴图居中贴在植物网格中下部
-    rect = scaled_frame.get_rect(center=(cx, cy + y_offset))
-    surface.blit(scaled_frame, rect)
+    # 脚底软阴影（水草与幽灵预览不绘深影）
+    if alpha >= 200 and plant_type not in ("tanglekelp",):
+        shadow_w = min(94, max(36, int(target_w * 0.72)))
+        shadow_h = max(8, int(13 * scale))
+        shadow = pygame.Surface((shadow_w, shadow_h), pygame.SRCALPHA)
+        pygame.draw.ellipse(shadow, (20, 38, 24, 85), shadow.get_rect())
+        surface.blit(shadow, (int(cx - shadow_w // 2), int(foot_y - shadow_h // 2)))
+
+    draw_x = int(cx - target_w // 2)
+    draw_y = int(foot_y - target_h - jump_lift)
+    surface.blit(scaled_frame, (draw_x, draw_y))
     return True
 
 
 def render_zombie_sprite(
     surface: pygame.Surface,
-    zombie: any,
+    zombie: Any,
     time_value: float,
     ground_y: float,
     alpha: int = 255,
     dy_offset: float = 0.0,
 ) -> bool:
-    """使用原版贴图与动作序列帧渲染僵尸。返回 True 表示成功绘制。"""
+    """使用原版纯净透明序列帧渲染全部 25 种僵尸及战损/异常状态。"""
     ztype = getattr(zombie, "ztype", "basic")
     type_map = {
         "basic": "basic",
+        "flag": "flag",
         "cone": "cone",
         "bucket": "bucket",
         "runner": "runner",
         "newspaper": "newspaper",
         "pole": "pole",
         "ducky": "ducky",
+        "cone_ducky": "cone_ducky",
+        "bucket_ducky": "bucket_ducky",
         "snorkel": "snorkel",
         "dolphin": "dolphin",
+        "gargantuar": "gargantuar",
+        "imp": "imp",
+        "balloon": "balloon",
+        "jackbox": "jackbox",
+        "digger": "digger",
+        "screendoor": "screendoor",
+        "trash": "trash",
+        "football": "football",
+        "black_football": "black_football",
+        "backup": "backup",
+        "dancing": "dancing",
+        "zomboni": "zomboni",
+        "jalapeno_zombie": "jalapeno_zombie",
     }
     dir_name = type_map.get(ztype, "basic")
+
+    # 路障、铁桶、铁栅门、垃圾桶僵尸护具被打碎/被磁力吸走后降级为普通外观；泳圈僵尸降级为纯泳圈
+    shield_hp = getattr(zombie, "shield_hp", 0.0)
+    if ztype in ("cone", "bucket", "screendoor", "trash") and shield_hp <= 0:
+        dir_name = "basic"
+    elif ztype in ("cone_ducky", "bucket_ducky") and shield_hp <= 0:
+        dir_name = "ducky"
+
     actions = _ZOMBIE_FRAMES.get(dir_name) or _ZOMBIE_FRAMES.get("basic")
     if not actions:
         return False
 
-    is_eating = getattr(zombie, "eating", 0) > 0
-    enraged = getattr(zombie, "enraged", False)
-    vault_state = getattr(zombie, "vault_state", "")
+    is_eating = bool(getattr(zombie, "eating", False))
+    enraged = getattr(zombie, "is_enraged", False)
+    is_jumping = getattr(zombie, "vaulting", False)
+    z_hp_ratio = getattr(zombie, "hp", 1.0) / max(1.0, getattr(zombie, "max_hp", 1.0))
 
     action_key = "walk"
-    fps = 9.0
+    fps = 10.0
 
-    if dir_name == "pole":
-        if vault_state == "jumping":
-            action_key = "jump"
-            fps = 12.0
-        elif is_eating:
-            action_key = "attack" if "attack" in actions else "walk"
+    if dir_name == "zomboni":
+        if z_hp_ratio <= 0.33 and "damaged2" in actions:
+            action_key = "damaged2"
+        elif z_hp_ratio <= 0.66 and "damaged1" in actions:
+            action_key = "damaged1"
         else:
             action_key = "walk"
-            fps = 13.0 if getattr(zombie, "has_pole", True) else 9.0
+        fps = 10.0
+    elif dir_name == "dancing":
+        if 0.0 < getattr(zombie, "summon_timer", 99.0) <= 0.6 and "summon" in actions:
+            action_key = "summon"
+            fps = 12.0
+        elif is_eating and "attack" in actions:
+            action_key = "attack"
+            fps = 11.0
+        else:
+            action_key = "walk"
+            fps = 10.0
+    elif dir_name in ("pole", "dolphin"):
+        if is_jumping and "jump" in actions:
+            action_key = "jump"
+            fps = 14.0
+        elif is_eating and "attack" in actions:
+            action_key = "attack"
+            fps = 11.0
+        else:
+            action_key = "walk"
+            fps = 12.0 if not getattr(zombie, "has_vaulted", False) else 9.0
     elif dir_name == "newspaper":
         if enraged:
             action_key = "enraged_attack" if is_eating and "enraged_attack" in actions else "enraged_walk"
             fps = 14.0
         else:
             action_key = "attack" if is_eating and "attack" in actions else "walk"
-            fps = 8.0
-    elif dir_name == "ducky":
-        if is_eating and "attack" in actions:
+            fps = 9.0
+    elif dir_name in ("football", "black_football"):
+        if shield_hp <= 0:
+            action_key = "attacknohelmet" if is_eating and "attacknohelmet" in actions else "walknohelmet"
+            fps = 12.0
+        else:
+            action_key = "attack" if is_eating and "attack" in actions else "walk"
+            fps = 12.0
+    elif dir_name == "gargantuar":
+        if not getattr(zombie, "has_imp", True):
+            action_key = "attacknoimp" if is_eating and "attacknoimp" in actions else "walknoimp"
+        else:
+            action_key = "attack" if is_eating and "attack" in actions else "walk"
+        fps = 10.0
+    elif dir_name == "balloon":
+        if getattr(zombie, "flying", False) and "fly" in actions:
+            action_key = "fly"
+            fps = 10.0
+        elif is_eating and "attack" in actions:
             action_key = "attack"
             fps = 11.0
         else:
             action_key = "walk"
             fps = 9.0
+    elif dir_name == "jackbox":
+        if getattr(zombie, "jackbox_opening", False) and "open" in actions:
+            action_key = "open"
+            fps = 14.0
+        elif is_eating and "attack" in actions:
+            action_key = "attack"
+            fps = 11.0
+        else:
+            action_key = "walk"
+            fps = 11.0
+    elif dir_name == "digger":
+        if getattr(zombie, "underground", False) and "dig" in actions:
+            action_key = "dig"
+            fps = 14.0
+        elif is_eating and "attack" in actions:
+            action_key = "attack"
+            fps = 11.0
+        else:
+            action_key = "walk"
+            fps = 10.0
     elif dir_name == "snorkel":
         submerged = getattr(zombie, "submerged", True)
         if is_eating and "attack" in actions:
@@ -487,20 +593,10 @@ def render_zombie_sprite(
             fps = 11.0
         elif submerged and "swim" in actions:
             action_key = "swim"
-            fps = 8.0
+            fps = 9.0
         else:
             action_key = "walk"
             fps = 9.0
-    elif dir_name == "dolphin":
-        if vault_state == "jumping" and "jump" in actions:
-            action_key = "jump"
-            fps = 12.0
-        elif is_eating and "attack" in actions:
-            action_key = "attack"
-            fps = 11.0
-        else:
-            action_key = "walk"
-            fps = 12.0
     else:
         if is_eating and "attack" in actions:
             action_key = "attack"
@@ -509,7 +605,7 @@ def render_zombie_sprite(
             action_key = "walk"
             fps = 9.0
 
-    frames = actions.get(action_key) or actions.get("walk")
+    frames = actions.get(action_key) or actions.get("walk") or list(actions.values())[0]
     if not frames:
         return False
 
@@ -517,179 +613,106 @@ def render_zombie_sprite(
     idx = int((time_value * fps) + phase * 2.0) % len(frames)
     frame = frames[idx]
 
-    # 冰冻减速色调滤镜 (缓存处理)
-    if getattr(zombie, "slow_timer", 0.0) > 0:
+    if getattr(zombie, "slow_timer", 0.0) > 0 or getattr(zombie, "freeze_timer", 0.0) > 0:
         frame = _get_frozen(frame)
 
-    # 魅惑僵尸水平翻转（调头向右冲锋）
+    # 魅惑僵尸或破土掉头向右走的矿工需水平翻转朝右
     is_hypno = getattr(zombie, "hypnotized", False)
-    if is_hypno:
+    walk_dir = getattr(zombie, "walk_dir", -1)
+    if is_hypno or walk_dir > 0:
         frame = pygame.transform.flip(frame, True, False)
 
-    # 尺寸缩放适配 (原版僵尸高约 118 像素)
     bw, bh = frame.get_size()
-    target_h = 118
-    target_w = int(bw * (target_h / max(1, bh)))
+    if ztype == "gargantuar":
+        target_h = 168
+    elif ztype == "zomboni":
+        target_h = 136
+    elif ztype == "imp":
+        target_h = 68
+    elif ztype == "balloon" and getattr(zombie, "flying", False):
+        target_h = 148
+    elif ztype == "balloon":
+        target_h = 114
+    else:
+        target_h = 116
+    target_w = max(20, int(bw * (target_h / max(1, bh))))
     scaled = _get_scaled(frame, target_w, target_h)
 
-    # 死亡透明淡出支持
     if alpha < 255:
         scaled = _get_alpha_surf(scaled, alpha)
 
-    # 撑杆跳跃与海豚飞跃的物理高度补偿
     vault_y = 0.0
-    if ztype in ("pole", "dolphin") and vault_state == "jumping":
+    if ztype in ("pole", "dolphin") and is_jumping:
         prog = min(1.0, max(0.0, getattr(zombie, "vault_progress", 0.0)))
         vault_y = -math.sin(prog * math.pi) * (65.0 if ztype == "pole" else 75.0)
 
-    # 潜水僵尸潜水时的深度偏移
     if ztype == "snorkel" and getattr(zombie, "submerged", True) and not is_eating:
-        dy_offset += 26.0
+        dy_offset += 20.0
 
-    # 真实地表柔和阴影或水面水波 (活着时绘制)
-    is_in_water = getattr(zombie, "is_in_water", False)
-    if alpha >= 200:
+    balloon_y = 0.0
+    if ztype == "balloon" and getattr(zombie, "flying", False):
+        balloon_y = -10.0 + math.sin(time_value * 3.5 + phase) * 3.5
+
+    # 地表阴影或水面水波
+    is_in_water = getattr(zombie, "is_water", False)
+    if alpha >= 200 and not getattr(zombie, "underground", False):
         if is_in_water:
-            ripple_w = int(52 + math.sin(time_value * 5.0 + phase) * 4)
+            ripple_w = int(54 + math.sin(time_value * 5.0 + phase) * 4)
             ripple = pygame.Surface((ripple_w, 12), pygame.SRCALPHA)
-            pygame.draw.ellipse(ripple, (170, 225, 255, 110), ripple.get_rect(), width=2)
+            pygame.draw.ellipse(ripple, (170, 225, 255, 115), ripple.get_rect(), width=2)
             surface.blit(ripple, (int(zombie.x - ripple_w // 2), int(ground_y - 6)))
         else:
-            shadow_w = 58
+            shadow_w = 104 if ztype == "zomboni" else 82 if ztype == "gargantuar" else 38 if ztype == "imp" else 56
             shadow = pygame.Surface((shadow_w, 14), pygame.SRCALPHA)
             pygame.draw.ellipse(shadow, (20, 36, 24, 90), shadow.get_rect())
-            surface.blit(shadow, (zombie.x - shadow_w // 2, ground_y - 5))
+            surface.blit(shadow, (int(zombie.x - shadow_w // 2), int(ground_y - 5)))
 
-    # 新增精英僵尸体型与外观重构
-    scale_mult = 1.0
-    if ztype == "gargantuar":
-        scale_mult = 1.65 # 巨人僵尸身形极其威猛伟岸
-    elif ztype == "imp":
-        scale_mult = 0.55 # 小鬼僵尸小巧敏捷
+    draw_x = int(zombie.x - target_w // 2)
+    draw_y = int(ground_y - target_h + 4 + vault_y + balloon_y + dy_offset)
 
-    if scale_mult != 1.0:
-        gw = int(target_w * scale_mult)
-        gh = int(target_h * scale_mult)
-        scaled = _get_scaled(scaled, gw, gh)
-        target_w, target_h = gw, gh
-
-    # 气球僵尸浮空高度与气球
-    balloon_y = 0.0
-    if ztype == "balloon" and getattr(zombie, "flying", True):
-        balloon_y = -36.0 + math.sin(time_value * 3.5 + phase) * 5.0
-
-    # 矿工僵尸遁地偏移
-    if ztype == "digger" and getattr(zombie, "digging", False):
-        dy_offset += 32.0
-
-    # 贴图定位：底部贴齐地平线
-    draw_x = int(zombie.x - target_w * 0.45)
-    draw_y = int(ground_y - target_h + 8 + vault_y + balloon_y + dy_offset)
-
-    # 矿工遁地只显示翻滚泥土
-    if ztype == "digger" and getattr(zombie, "digging", False):
-        # 翻滚泥土特效
-        for di in range(4):
-            dx = zombie.x - 18 + di * 12 + math.sin(time_value * 12 + di) * 4
-            dy = ground_y - 8 + math.cos(time_value * 10 + di) * 3
-            pygame.draw.circle(surface, (139, 90, 43), (int(dx), int(dy)), 6)
-            pygame.draw.circle(surface, (185, 122, 60), (int(dx - 2), int(dy - 2)), 3)
+    # 矿工遁地：绘制泥土翻滚与半截挖掘露头
+    if ztype == "digger" and getattr(zombie, "underground", False):
+        for di in range(5):
+            dx = zombie.x - 22 + di * 11 + math.sin(time_value * 14 + di) * 3
+            dy = ground_y - 5 + math.cos(time_value * 11 + di) * 3
+            pygame.draw.circle(surface, (118, 76, 36), (int(dx), int(dy)), 7)
+            pygame.draw.circle(surface, (165, 110, 52), (int(dx - 2), int(dy - 2)), 4)
     else:
         surface.blit(scaled, (draw_x, draw_y))
         if is_hypno and alpha >= 180:
             glow_surf = pygame.Surface((target_w, target_h), pygame.SRCALPHA)
-            glow_a = int(55 + 25 * math.sin(time_value * 7.0))
+            glow_a = int(50 + 22 * math.sin(time_value * 7.0))
             pygame.draw.ellipse(glow_surf, (255, 120, 240, glow_a), glow_surf.get_rect())
             surface.blit(glow_surf, (draw_x, draw_y), special_flags=pygame.BLEND_RGBA_ADD)
 
-    # 巨人僵尸特写：巨锤与背上的小鬼
-    if ztype == "gargantuar":
-        # 巨型重锤/电线杆
-        pole_x = int(zombie.x - 22)
-        pole_y = int(ground_y - 120 + vault_y)
-        pygame.draw.line(surface, (70, 75, 80), (pole_x + 15, pole_y - 20), (pole_x - 15, ground_y - 4), 10)
-        # 铁牌/水泥块锤头
-        pygame.draw.rect(surface, (120, 125, 130), (pole_x - 30, ground_y - 28, 30, 24), border_radius=4)
-        pygame.draw.rect(surface, (230, 80, 70), (pole_x - 26, ground_y - 24, 22, 16), border_radius=2)
-        # 背上的小鬼 (若尚未抛出)
-        if getattr(zombie, "has_imp", True):
-            imp_x = int(zombie.x + 28)
-            imp_y = int(ground_y - 115 + math.sin(time_value * 4) * 3)
-            pygame.draw.circle(surface, (153, 177, 143), (imp_x, imp_y), 12)
-            pygame.draw.circle(surface, (25, 35, 25), (imp_x - 3, imp_y - 2), 3)
-            pygame.draw.circle(surface, (255, 255, 255), (imp_x - 4, imp_y - 3), 1)
-            pygame.draw.circle(surface, (25, 35, 25), (imp_x + 3, imp_y - 2), 3)
-            pygame.draw.rect(surface, (65, 80, 95), (imp_x - 8, imp_y + 10, 16, 12), border_radius=3)
-
-    # 气球僵尸：头顶摇曳的彩色气球与细线
-    if ztype == "balloon" and getattr(zombie, "flying", True):
-        bx = int(zombie.x + 2)
-        by = int(draw_y - 28 + balloon_y)
-        # 绑线
-        pygame.draw.line(surface, (220, 220, 220), (int(zombie.x), int(draw_y + 15)), (bx, by + 20), 2)
-        # 气球
-        pygame.draw.ellipse(surface, (240, 50, 60), (bx - 18, by - 22, 36, 44))
-        pygame.draw.ellipse(surface, (255, 200, 60), (bx - 8, by - 22, 16, 44)) # 金色条纹
-        pygame.draw.ellipse(surface, (255, 255, 255, 180), (bx - 12, by - 16, 8, 14)) # 高光
-
-    # 玩偶匣小丑僵尸：八音盒与发条火星
-    if ztype == "jackbox":
-        box_x = int(zombie.x - 14)
-        box_y = int(ground_y - 48)
-        pygame.draw.rect(surface, (215, 45, 55), (box_x, box_y, 22, 20), border_radius=4)
-        pygame.draw.rect(surface, (255, 215, 60), (box_x + 2, box_y + 2, 18, 16), 2, border_radius=3)
-        # 旋转发条
-        crank_a = time_value * 18.0
-        cx_tip = box_x - 6 + math.cos(crank_a) * 6
-        cy_tip = box_y + 10 + math.sin(crank_a) * 6
-        pygame.draw.line(surface, (210, 180, 70), (box_x, box_y + 10), (int(cx_tip), int(cy_tip)), 2)
-
-    # 矿工僵尸：矿工安全帽与探照灯
-    if ztype == "digger" and not getattr(zombie, "digging", False):
-        cap_x = int(zombie.x - 14)
-        cap_y = int(draw_y - 6)
-        pygame.draw.ellipse(surface, (225, 180, 50), (cap_x, cap_y, 30, 16))
-        # 探照灯
-        pygame.draw.circle(surface, (255, 255, 180), (cap_x + 6, cap_y + 8), 5)
-        # 探照灯照射光束
-        cone_surf = pygame.Surface((80, 40), pygame.SRCALPHA)
-        pygame.draw.polygon(cone_surf, (255, 255, 200, 45), [(0, 20), (80, 0), (80, 40)])
-        surface.blit(cone_surf, (cap_x + 10, cap_y - 12))
-
-    # 黄油糊脸特写 (被玉米黄油击中时，鲜黄醒目)
-    butter_t = getattr(zombie, "butter_timer", 0.0)
-    if butter_t > 0:
+    # 黄油糊脸特写
+    if getattr(zombie, "butter_timer", 0.0) > 0:
         butter_surf = _ITEM_SURFACES.get("butter")
         if butter_surf:
-            b_scaled = _get_scaled(butter_surf, 38, 26)
-            surface.blit(b_scaled, (int(zombie.x - 19), int(ground_y - 82 + vault_y)))
+            b_scaled = _get_scaled(butter_surf, 34, 28)
+            surface.blit(b_scaled, (int(zombie.x - 17), int(ground_y - target_h * 0.72 + vault_y)))
 
-    # 血条绘制 (权威统一生命值：身体HP + 护盾/帽子HP，受伤即亮条，血量平滑递减)
-    total_curr = getattr(zombie, "total_current_hp", None)
-    total_max = getattr(zombie, "total_max_hp", None)
-    if total_curr is None or total_max is None or total_max <= 0:
-        b_hp = getattr(zombie, "hp", 0.0)
-        s_hp = getattr(zombie, "shield_hp", 0.0)
-        mb_hp = getattr(zombie, "max_hp", 200.0)
-        ms_hp = getattr(zombie, "shield_max_hp", 0.0)
-        total_curr = b_hp + s_hp
-        total_max = mb_hp + ms_hp
-
+    # 统一生命值血条（含护盾）
+    total_curr = getattr(zombie, "total_current_hp", 0.0)
+    total_max = getattr(zombie, "total_max_hp", 0.0)
     damaged = total_curr < (total_max - 0.5)
     ratio = max(0.0, min(1.0, total_curr / max(1.0, total_max)))
 
-    if not getattr(zombie, "dead", False) and damaged and alpha >= 100:
+    if not getattr(zombie, "dead", False) and damaged and alpha >= 100 and not getattr(zombie, "underground", False):
         if ztype == "gargantuar":
-            bar_y = int(ground_y - 142 + vault_y)
-            bar_w = 64
+            bar_y = int(ground_y - 165 + vault_y)
+            bar_w = 68
+        elif ztype == "zomboni":
+            bar_y = int(ground_y - 134)
+            bar_w = 80
         elif ztype == "imp":
-            bar_y = int(ground_y - 48)
+            bar_y = int(ground_y - 68)
             bar_w = 34
-        elif ztype == "balloon" and getattr(zombie, "flying", True):
-            bar_y = int(ground_y - 118 + balloon_y)
+        elif ztype == "balloon" and getattr(zombie, "flying", False):
+            bar_y = int(ground_y - 134 + balloon_y)
             bar_w = 48
         else:
-            bar_y = int(ground_y - 94 + vault_y)
+            bar_y = int(ground_y - 104 + vault_y)
             bar_w = 48
 
         bar = pygame.Rect(int(zombie.x - bar_w // 2), bar_y, bar_w, 6)

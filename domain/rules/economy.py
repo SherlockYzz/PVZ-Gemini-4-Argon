@@ -4,24 +4,27 @@ Manages sky drop cadence, plant yields, manual click collection, and auto-collec
 """
 
 import random
+from config.data_loader import get_balance
 from domain.model.world import World
 from domain.model.session import Session
 from domain.model.sun import Sun
 from domain.model.particle import FloatingText
-from domain.spec.math_util import lerp
 
 
 def update_economy(world: World, session: Session, dt: float, is_night: bool = False) -> None:
     # 1. Natural sun cadence
-    interval = 15.0 if is_night else 8.5
+    interval = float(get_balance("economy", "night_sun_interval" if is_night else "day_sun_interval", 15.0 if is_night else 9.0))
+    sky_val = int(get_balance("economy", "sky_sun_value", 25))
+    fall_speed = float(get_balance("economy", "sun_fall_speed", 140.0))
+    auto_delay = float(get_balance("economy", "auto_collect_delay", 0.25))
+
     world.natural_sun_timer -= dt
     if world.natural_sun_timer <= 0:
         world.natural_sun_timer = interval
-        # Spawn random natural sun
         drop_x = random.uniform(world.layout.grid_x + 50, world.layout.grid_right - 50)
         target_row = random.randint(0, world.layout.rows - 1)
         target_y = world.layout.get_row_center_y(target_row)
-        world.suns.append(Sun.create_sky(drop_x, -40, target_y, value=25))
+        world.suns.append(Sun.create_sky(drop_x, -40, target_y, value=sky_val))
 
     # 2. Update all active suns
     hud_counter_x = 75.0
@@ -32,13 +35,12 @@ def update_economy(world: World, session: Session, dt: float, is_night: bool = F
     for s in world.suns:
         s.age += dt
 
-        # Auto-collect magnet feature
-        if auto_magnet and s.state != "collecting" and s.age >= 0.25:
+        if auto_magnet and s.state != "collecting" and s.age >= auto_delay:
             s.start_collect()
 
         if s.state == "falling":
             dy = s.target_y - s.y
-            step = 140.0 * dt
+            step = fall_speed * dt
             if dy <= step:
                 s.y = s.target_y
                 s.state = "landed"

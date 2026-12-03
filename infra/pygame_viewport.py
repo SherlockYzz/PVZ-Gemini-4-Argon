@@ -4,13 +4,15 @@ Handles resolution scaling, seamless F11 fullscreen toggling, letterboxing,
 and exact inverse mouse coordinate mapping.
 """
 
+from typing import Optional
 import pygame
 from config.tuning import WIDTH, HEIGHT
+from config.data_loader import t
 
 
 class Viewport:
-    def __init__(self, caption: str = "植物大战僵尸 · 十关与无尽增强重构版"):
-        pygame.display.set_caption(caption)
+    def __init__(self, caption: Optional[str] = None):
+        pygame.display.set_caption(caption or t("app.window_title"))
         self.logical_width = WIDTH
         self.logical_height = HEIGHT
 

@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any, Optional
 from config.tuning import SAVE_FILE
 from domain.model.session import Session
+from domain.spec.levels import LEVELS, CHAPTERS
 
 
 class JsonSaveAdapter:
@@ -41,12 +42,17 @@ class JsonSaveAdapter:
                     res = default
                 return max(min_v, min(max_v, res))
 
+            max_level_idx = len(LEVELS) - 1
+            max_chap_idx = max(0, len(CHAPTERS) - 1)
             raw_cur = data.get("current_level", 0)
             raw_high = data.get("highest_level", data.get("level", 0))
+            norm_cur = _safe_int(raw_cur, 0, 0, max_level_idx)
+            default_chap = LEVELS[norm_cur].chapter if LEVELS else 0
 
             session = Session(
-                current_level_idx=_safe_int(raw_cur, 0, 0, 15),
-                highest_level=_safe_int(raw_high, 0, 0, 15),
+                current_level_idx=norm_cur,
+                highest_level=_safe_int(raw_high, 0, 0, max_level_idx),
+                menu_chapter_idx=_safe_int(data.get("menu_chapter_idx", default_chap), default_chap, 0, max_chap_idx),
                 unlocked_plants=set(data.get("unlocked_plants", ["sunflower", "peashooter"])),
                 unlocked_artifacts=set(data.get("unlocked_artifacts", [])),
                 endless_best_wave=_safe_int(data.get("endless_record", 0), 0, 0),
@@ -56,7 +62,7 @@ class JsonSaveAdapter:
                 music_enabled=bool(data.get("music_enabled", True)),
                 is_fullscreen=bool(data.get("is_fullscreen", False)),
             )
-            # Ensure basic plants are unlocked
+            # 确保基础植物可用
             session.unlocked_plants.add("sunflower")
             session.unlocked_plants.add("peashooter")
             return session
@@ -69,6 +75,7 @@ class JsonSaveAdapter:
             "current_level": session.current_level_idx,
             "highest_level": session.highest_level,
             "level": session.highest_level,
+            "menu_chapter_idx": session.menu_chapter_idx,
             "unlocked_plants": sorted(list(session.unlocked_plants)),
             "unlocked_artifacts": sorted(list(session.unlocked_artifacts)),
             "endless_record": session.endless_best_wave,
@@ -80,7 +87,6 @@ class JsonSaveAdapter:
         }
 
         try:
-            # Atomic write via temporary file
             temp_path = self.file_path.with_suffix(".tmp")
             with open(temp_path, "w", encoding="utf-8") as f:
                 json.dump(data, f, ensure_ascii=False, indent=2)

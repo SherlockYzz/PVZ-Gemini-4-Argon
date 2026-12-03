@@ -6,6 +6,7 @@ Coordinates viewport, inputs, audio, controller state, and 60 FPS presentation.
 import sys
 import pygame
 from config.tuning import FPS, BASE_DIR
+from domain.spec.levels import LEVELS
 from infra.pygame_viewport import Viewport
 from infra.pygame_input import InputHandler
 from infra.pygame_audio import PygameAudioAdapter
@@ -121,7 +122,11 @@ class GameApp:
                     if self.controller.world:
                         render_battle(canvas, self.controller.world, self.session, mouse_pos)
                         render_hud(canvas, self.controller.world, self.session, mouse_pos, self.controller.hud_rects)
-                    overlay_btns = render_victory(canvas, self.controller.latest_reward)
+                    overlay_btns = render_victory(
+                        canvas,
+                        self.controller.latest_reward,
+                        is_final_adventure=(self.session.current_level_idx == len(LEVELS) - 2),
+                    )
 
                 elif mode == "game_over":
                     if self.controller.world:
@@ -130,7 +135,12 @@ class GameApp:
                     overlay_btns = render_game_over(canvas)
 
                 elif mode == "warp":
-                    if self.controller.world:
+                    pre_mode = getattr(self.controller, "_pre_warp_mode", "battle")
+                    if pre_mode == "menu" or self.controller.world is None:
+                        menu_btns = render_menu(canvas, self.session, mouse_pos)
+                    elif pre_mode == "seed_select":
+                        seed_btns = render_seed_select(canvas, self.session, mouse_pos)
+                    else:
                         render_battle(canvas, self.controller.world, self.session, mouse_pos)
                         render_hud(canvas, self.controller.world, self.session, mouse_pos, self.controller.hud_rects)
                     overlay_btns = render_warp_overlay(canvas, self.session, mouse_pos)

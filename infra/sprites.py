@@ -38,6 +38,9 @@ class SpriteBank:
     def get_mower(self, is_pool: bool = False, size: Tuple[int, int] = (64, 52)) -> Optional[pygame.Surface]:
         return pvz_graphics.get_mower_surface(target_size=size, is_pool=is_pool)
 
+    def get_item(self, name: str, size: Optional[Tuple[int, int]] = None) -> Optional[pygame.Surface]:
+        return pvz_graphics.get_item_surface(name, target_size=size)
+
     def get_sun(self, time_val: float, radius: float = 24.0) -> Optional[pygame.Surface]:
         return pvz_graphics.get_sun_frame(time_val, radius=radius)
 
@@ -50,8 +53,12 @@ class SpriteBank:
     def render_plant(
         self, surface: pygame.Surface, plant_type: str, center: Tuple[float, float],
         scale: float, time_val: float, hp_ratio: float = 1.0, age: float = 10.0, plant: any = None,
+        action_override: Optional[str] = None,
     ) -> bool:
-        return pvz_graphics.render_plant_sprite(surface, plant_type, center, scale, time_val, hp_ratio, age, plant)
+        return pvz_graphics.render_plant_sprite(
+            surface, plant_type, center, scale, time_val, hp_ratio, age, plant,
+            action_override=action_override,
+        )
 
     def render_zombie(
         self, surface: pygame.Surface, zombie: any, time_val: float, ground_y: float, alpha: int = 255, dy_offset: float = 0.0,
